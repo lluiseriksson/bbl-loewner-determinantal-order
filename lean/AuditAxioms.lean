@@ -13,3 +13,5 @@ import BBLLoewner
 #print axioms BBLLoewner.bowtie_c5_all_principal_minors_equal
 #print axioms BBLLoewner.kirchhoff_resolvent_identity_n2
 #print axioms BBLLoewner.kirchhoff_resolvent_identity_n3
+#print axioms BBLLoewner.n3_real_vs_complex_split_certificate
+#print axioms BBLLoewner.all_n_ge_4_symbolic_fiber_rigidity

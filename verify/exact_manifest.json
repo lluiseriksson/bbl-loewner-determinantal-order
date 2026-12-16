@@ -4,6 +4,23 @@
     "leading_coeff_identity_verified": true,
     "n2_gauge_det_diff": -4
   },
+  "theorem_n3_real_complex_split": {
+    "a3_leading_minors": [
+      2,
+      3,
+      4
+    ],
+    "b3_leading_minors": [
+      3,
+      8,
+      16
+    ],
+    "a3_det_I_plus_A3": 20,
+    "b3_det_I_plus_B3": 50,
+    "complex_rank1_rescue_verified": true,
+    "real_sign_max_lambda_min": -1,
+    "real_sign_min_2x2_minor": -3
+  },
   "theorem2_fibers": {
     "c4_leading_minors": [
       4,
@@ -117,6 +134,7 @@
         }
       }
     },
+    "all_n_ge_4_symbolic_rigidity_verified": true,
     "uniform_bounds": {
       "b_02": "-143/225",
       "b_03": "-41/75",

@@ -69,6 +69,36 @@ def test_verify_zero_float_runs_cleanly():
     assert manifest["theorem2_fibers"]["c4_det_I_plus_C4"] == 476
     assert manifest["theorem2_fibers"]["c5_leading_minors"] == [4, 15, 52, 193, 660]
     assert manifest["theorem3_tunneling"]["uniform_bounds"]["worst"] == "-41/75"
+    assert manifest["theorem3_tunneling"]["all_n_ge_4_symbolic_rigidity_verified"] is True
+    assert manifest["theorem_n3_real_complex_split"]["real_sign_max_lambda_min"] == -1
+    assert manifest["theorem_n3_real_complex_split"]["complex_rank1_rescue_verified"] is True
+
+
+def test_adversarial_n3_real_vs_complex_split():
+    """Verify A_3, B_3 real sign obstruction = -1 vs complex cube-root-of-unity rank-1 rescue."""
+    mp.mp.dps = 50
+    A3 = mp.matrix([[2, 1, 1], [1, 2, 1], [1, 1, 2]])
+    B3 = mp.matrix([[3, 1, 1], [1, 3, -1], [1, -1, 3]])
+    # Every real sign matrix S in {+-1}^3 gives lambda_min(B3 - S A3 S) <= -1
+    best_real = mp.mpf("-1e9")
+    for s0 in (1, -1):
+        for s1 in (1, -1):
+            for s2 in (1, -1):
+                s = [s0, s1, s2]
+                D = mp.matrix([[B3[i, j] - s[i] * A3[i, j] * s[j] for j in range(3)] for i in range(3)])
+                eigs, _ = mp.eigh(D)
+                if min(eigs) > best_real:
+                    best_real = min(eigs)
+    assert abs(best_real - mp.mpf(-1)) < mp.mpf("1e-45")
+
+    # Complex diagonal unitary U_+ = diag(1, e^{i pi/3}, e^{-i pi/3}) gives rank-1 PSD
+    w = mp.exp(mp.mpc(0, mp.pi / 3))
+    u = [mp.mpf(1), w, mp.conj(w)]
+    Dc = mp.matrix([[B3[i, j] - u[i] * A3[i, j] * mp.conj(u[j]) for j in range(3)] for i in range(3)])
+    eigs_c, _ = mp.eigh(Dc)
+    assert abs(eigs_c[0]) < mp.mpf("1e-45")
+    assert abs(eigs_c[1]) < mp.mpf("1e-45")
+    assert abs(eigs_c[2] - mp.mpf(3)) < mp.mpf("1e-45")
 
 
 def test_hp_check_runs_cleanly():

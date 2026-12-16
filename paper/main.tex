@@ -36,10 +36,13 @@
 \newcommand{\Herm}{\mathrm{Herm}}
 \newcommand{\SR}{\mathcal{SR}}
 \newcommand{\Udiag}{\mathcal{U}^{\mathrm{diag}}}
+\newcommand{\Sgrp}{\mathcal{S}}
 \newcommand{\Ggrp}{\mathcal{G}}
 \newcommand{\Kinf}{\mathcal{K}_{\mathrm{inf}}}
+\newcommand{\Tll}{\mathcal{T}_{\ll}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\rank}{\operatorname{rank}}
+\newcommand{\conv}{\operatorname{conv}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\im}{\operatorname{Im}}
@@ -54,24 +57,25 @@
 \maketitle
 
 \begin{abstract}
-In their foundational work on negative dependence and real stable polynomials, Borcea, Br\"and\'en, and Liggett (\emph{J.\ Amer.\ Math.\ Soc.}\ \textbf{22} (2009), Proposition~4.15) proved that for $n \times n$ Hermitian positive semidefinite matrices $A \le B$, the normalized determinantal generating polynomials satisfy $\det(I+AZ)/\det(I+A) \unlhd \det(I+BZ)/\det(I+B)$ in the proper-position partial order $\unlhd$, and posed Question~4.1 asking whether the converse implication holds. We resolve Question~4.1 across all dimensions $n \ge 1$ and establish exact global, dimensional, and infinitesimal classifications:
+Borcea, Br\"and\'en, and Liggett (\emph{J.\ Amer.\ Math.\ Soc.}\ \textbf{22} (2009), Proposition~4.15) proved that for $n \times n$ Hermitian positive semidefinite matrices $A \le B$, the normalized determinantal polynomials satisfy $\det(I+AZ)/\det(I+A) \unlhd \det(I+BZ)/\det(I+B)$ in the proper-position partial order $\unlhd$, and asked in Question~4.1 whether the converse holds. Because $f_A(z) := \det(I + AZ)$ is invariant under the symmetry group $\Ggrp_n := \Udiag_n \rtimes \{I, T\}$ (and on $\PSD_n(\RR)$ under the real sign group $\Sgrp_n := \{\pm 1\}^n$), the literal converse fails at $n = 2$ by diagonal sign conjugation. We analyze the substantive modulo-symmetry converse across all dimensions and establish five structural results:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
-\item \emph{Exact $n=2$ classification (Theorem~\ref{thm:n2}):} Single-step proper position $f_A \ll f_B$ holds if and only if $B - U A U^* \succeq 0$ of rank at most $1$ for some diagonal unitary $U \in \Udiag_2$, equivalently $b_1 \ge a_1$, $b_2 \ge a_2$, and $(|\alpha|-|\beta|)^2 \le (b_1-a_1)(b_2-a_2) \le (|\alpha|+|\beta|)^2$. Both the transitive closure $\unlhd'$ and its topological closure $\unlhd$ coincide with $U A U^* \le B$ for some $U \in \Udiag_2$ (equivalently $A^+ \le B^+$). Thus Question~4.1 fails strictly at $n=2$ by diagonal unitary conjugation, holds modulo $\Udiag_2$, and holds unconditionally on entrywise nonnegative real symmetric $2 \times 2$ matrices.
-\item \emph{Principal-minor fiber threshold at $n=4$ (Theorem~\ref{thm:fibers}):} Under the natural symmetry group $\Ggrp_n := \Udiag_n \rtimes \{I, T\}$, the fiber $\mathcal{F}(A) = \{M \in \PSD_n(\CC) : f_M = f_A\}$ equals $\Ggrp_n \cdot A$ for every $n \le 3$, and splits sharply at $n=4$ via an explicit complete-graph Gaussian-integer positive definite pair $(C_4, \widetilde{C}_4) \in \ZZ[i]^{4\times 4}$ with identical principal minors $(4,15,52,161)$ and distinct Bargmann $3$-cycle invariants, as well as a cut-vertex bowtie pair $(C_5, \widetilde{C}_5)$ at $n=5$.
-\item \emph{Global refutation modulo $\Ggrp_n$ for all $n \ge 4$ (Theorem~\ref{thm:tunnel} and Corollary~\ref{cor:contractions}):} For every $n \ge 4$, explicit strictly positive definite rational Gaussian-integer complete-graph matrices $A_n, B_n$ satisfy a strict length-$2$ proper-position chain $f_{A_n} \ll f_{C_n} = f_{\widetilde{C}_n} \ll f_{B_n}$ (with $\mathcal{F}(A_4) = \Ggrp_4 \cdot A_4$ and $\mathcal{F}(B_4) = \Ggrp_4 \cdot B_4$ each rigid on the generic Loewy stratum), yet obey the uniform spectral obstruction
+\item \emph{Exact $n=2$ classification (Theorem~\ref{thm:n2}):} Single-step proper position $f_A \ll f_B$ holds if and only if $B - U A U^* \succeq 0$ of rank at most $1$ for some $U \in \Udiag_2$, equivalently $b_1 \ge a_1$, $b_2 \ge a_2$, and $(|\alpha|-|\beta|)^2 \le (b_1-a_1)(b_2-a_2) \le (|\alpha|+|\beta|)^2$. Both $\unlhd'$ and its topological closure $\unlhd$ coincide with $U A U^* \le B$ for some $U \in \Udiag_2$ (equivalently $A^+ \le B^+$).
+\item \emph{Complete resolution over $\PSD_n(\RR)/\Sgrp_n$ and real-vs-complex split at $n = 3$ (Theorem~\ref{thm:n3-real-complex}):} Over real symmetric matrices modulo real sign conjugation $\Sgrp_n = \{\pm 1\}^n$, the converse holds if and only if $n \le 2$. For every $n \ge 3$, the explicit integer matrices $A_n^{\RR} = A_3 \oplus I_{n-3}$ and $B_n^{\RR} = B_3 \oplus I_{n-3}$ satisfy single-step $f_{A_n^{\RR}} \ll f_{B_n^{\RR}}$ yet obey $\max_{S \in \Sgrp_n} \lambda_{\min}(B_n^{\RR} - S A_n^{\RR} S) = -1 < 0$. Over $\CC$, however, $(A_3, B_3)$ is rescued by the cube-root-of-unity gauge $U_+ = \diag(1, e^{i\pi/3}, e^{-i\pi/3}) \in \Udiag_3$.
+\item \emph{Principal-minor fiber threshold at $n=4$ (Theorem~\ref{thm:fibers}):} The fiber $\mathcal{F}(A) = \{M \in \PSD_n(\CC) : f_M = f_A\}$ equals $\Ggrp_n \cdot A$ for every $n \le 3$ and splits at $n=4$ via an explicit complete-graph Gaussian-integer pair $(C_4, \widetilde{C}_4) \in \ZZ[i]^{4\times 4}$ with identical principal minors $(4,15,52,161)$ and distinct Bargmann $3$-cycle invariants, as well as a cut-vertex bowtie pair $(C_5, \widetilde{C}_5)$ at $n=5$.
+\item \emph{Global refutation modulo $\Ggrp_n$ for all $n \ge 4$ on fiber-rigid endpoints (Theorem~\ref{thm:tunnel} and Corollary~\ref{cor:contractions}):} For every $n \ge 4$, explicit strictly positive definite complete-graph matrices $A_n, B_n \in \QQ[i]^{n\times n}$ satisfy $\mathcal{F}(A_n) = \Ggrp_n \cdot A_n$, $\mathcal{F}(B_n) = \Ggrp_n \cdot B_n$, and a strict length-$2$ chain $f_{A_n} \ll f_{C_n} = f_{\widetilde{C}_n} \ll f_{B_n}$, yet obey the uniform obstruction
 \[
 \max\!\big(\lambda_{\min}(B_n - U A_n U^*),\;\lambda_{\min}(B_n - U A_n^T U^*)\big) \le -\frac{41}{75} < 0
 \qquad \forall\, U \in \Udiag_n.
 \]
-Via the Cayley transform $K = M(I+M)^{-1}$, the corresponding determinantal probability measure kernels $0 \prec K_{A_n}, K_{B_n} \prec I$ likewise refute the converse modulo $\Ggrp_n$ for all $n \ge 4$.
-\item \emph{Exact infinitesimal structural repair for all $n \ge 1$ (Theorem~\ref{thm:infinitesimal}):} For every real symmetric $A \in \PSD_n(\RR)$, the first-order proper-position tangent cone $\Kinf(A) = \{H \in \Sym_n(\RR) : \im\Tr((Z^{-1}+A)^{-1}H) \ge 0 \;\forall Z \in \HH^n_{\diag}\}$ equals $\PSD_n(\RR)$ if and only if the support graph $G(A)$ is connected, and in general decomposes into $\PSD$ blocks on the connected components of $G(A)$.
+The Cayley transform $K = M(I+M)^{-1}$ yields the corresponding refutation for determinantal probability measures for all $n \ge 4$.
+\item \emph{Infinitesimal connectedness dichotomy for real symmetric matrices (Theorem~\ref{thm:infinitesimal}):} For every $A \in \PSD_n(\RR)$, the first-order cone $\Kinf(A) = \{H \in \Sym_n(\RR) : \im\Tr((Z^{-1}+A)^{-1}H) \ge 0 \;\forall Z \in \HH^n_{\diag}\}$ equals $\PSD_n(\RR)$ if and only if the support graph $G(A)$ is connected, in which case $\conv(\Tll(A)) = \Kinf(A) = \PSD_n(\RR)$ for the actual single-step proper-position tangent cone $\Tll(A)$.
 \end{enumerate}
-Whether the converse holds modulo $\Ggrp_3$ at $n=3$ remains open (Open Problem~\ref{prob:n3}). All algebraic certificates are verified independently in exact $\QQ/\ZZ[i]$ arithmetic, $50$-digit arithmetic, adversarial tests, and a pure-\texttt{Init} Lean~4.36.0 formalization.
+The complex modulo-$\Ggrp_3$ case at $n = 3$ remains open and is reduced in Proposition~\ref{prop:n3-reduction} to single-step proper position and non-determinantal $4$-variable real stable polynomials. All algebraic certificates are verified in exact $\QQ/\ZZ[i]/\ZZ[\omega]$ arithmetic, $50$-digit arithmetic, adversarial tests, and a pure-\texttt{Init} Lean~4.36.0 formalization.
 \end{abstract}
 
 \section{Introduction}
 
-Let $\PSD_n(\CC)$ denote the cone of $n \times n$ Hermitian positive semidefinite matrices, and write $A \le B$ (or $B - A \succeq 0$) for the Loewner partial order on $\Herm_n(\CC)$. For $A \in \PSD_n(\CC)$ and indeterminates $z = (z_1, \dots, z_n)$ with $Z = \diag(z_1, \dots, z_n)$, the determinantal polynomial
+Let $\PSD_n(\CC)$ denote the cone of $n \times n$ Hermitian positive semidefinite matrices, $\PSD_n(\RR)$ its real symmetric subcone, and write $A \le B$ (or $B - A \succeq 0$) for the Loewner partial order on $\Herm_n(\CC)$. For $A \in \PSD_n(\CC)$ and indeterminates $z = (z_1, \dots, z_n)$ with $Z = \diag(z_1, \dots, z_n)$, the determinantal polynomial
 \begin{equation}\label{eq:fA}
 f_A(z) := \det(I + A Z) = \sum_{S \subseteq [n]} \det(A[S]) \prod_{j \in S} z_j
 \end{equation}
@@ -81,11 +85,11 @@ is multiaffine, real stable, and has nonnegative coefficients (Borcea, Br\"and\'
 \end{equation}
 is the generating polynomial of a strongly Rayleigh probability measure on $2^{[n]}$, namely the determinantal probability measure with positive contraction kernel $K_A = A(I+A)^{-1}$ (Lyons~\cite{Lyons03}; Borcea, Br\"and\'en, and Liggett~\cite[Theorem~3.4]{BBL09}).
 
-In~\cite[Section~4.3]{BBL09}, Borcea, Br\"and\'en, and Liggett introduced the multivariate proper-position relation $\ll$ (via Theorem~4.11 of~\cite{BBL09}, from~\cite{BB09}) and the induced partial order $\unlhd$ on the space $\SR_n$ of strongly Rayleigh probability measures (Definition~4.1 of~\cite{BBL09}): $\unlhd'$ is the transitive closure of $\ll$ on $\SR_n$, and $\unlhd$ is the topological closure of $\unlhd'$ in $\SR_n$. They showed that $\tilde{f}_\mu \unlhd \tilde{f}_\nu$ implies stochastic domination $\mu \preccurlyeq \nu$ (\cite[Proposition~4.12]{BBL09}), and proved in~\cite[Proposition~4.15]{BBL09} that the map $A \mapsto \tilde{f}_A$ is order-preserving from the Loewner order to the proper-position order:
+In~\cite[Section~4.3]{BBL09}, Borcea, Br\"and\'en, and Liggett introduced the multivariate proper-position relation $\ll$ (via Theorem~4.11 of~\cite{BBL09}, from~\cite{BB09}) and the induced partial order $\unlhd$ on the space $\SR_n$ of strongly Rayleigh probability measures (Definition~4.1 of~\cite{BBL09}): $\unlhd'$ is the transitive closure of $\ll$ on $\SR_n$, and $\unlhd$ is the topological closure of $\unlhd'$ in $\SR_n$. They showed that $\tilde{f}_\mu \unlhd \tilde{f}_\nu$ implies stochastic domination $\mu \preccurlyeq \nu$ (\cite[Proposition~4.12]{BBL09}), and proved in~\cite[Proposition~4.15]{BBL09} that $A \mapsto \tilde{f}_A$ is order-preserving from the Loewner order to the proper-position order:
 \begin{equation}\label{eq:bbl-prop415}
 A \le B \quad \Longrightarrow \quad \frac{\det(I + A Z)}{\det(I + A)} \unlhd \frac{\det(I + B Z)}{\det(I + B)}.
 \end{equation}
-Immediately following Proposition~4.15 and its application to determinantal measures (Theorem~4.13), Borcea, Br\"and\'en, and Liggett posed the following open problem~\cite[Question~4.1, p.~549]{BBL09} (arXiv:0707.2340, Section~4):
+Immediately following Proposition~4.15 and its application to determinantal probability measures (Theorem~4.13), Borcea, Br\"and\'en, and Liggett posed the following open problem~\cite[Question~4.1, p.~549]{BBL09} (arXiv:0707.2340, Section~4):
 
 \begin{quote}
 \emph{Let $A$ and $B$ be positive semidefinite $n \times n$ matrices such that}
@@ -97,48 +101,46 @@ Immediately following Proposition~4.15 and its application to determinantal meas
 \emph{where $Z = \diag(z_1, \dots, z_n)$. Is it true that $A \le B$?}
 \end{quote}
 
-As the authors remarked in~\cite{BBL09}, an affirmative answer would characterize the Loewner order on $\PSD_n(\CC)$ purely in terms of determinantal real stable polynomials.
+\subsection{Context, symmetry obstructions, and overview of results}
 
-\subsection{Why the question is subtle, and what we prove}
+Subsequent work on multivariate stable polynomials and determinantal representability (including Wagner~\cite{Wagner11}, Br\"and\'en~\cite{Branden11}, and algorithmic studies of principal-minor reconstruction such as Rising, Kulesza, and Taskar~\cite{RKT15}) clarified the geometry of the determinantal locus inside $\SR_n$, while the converse to~\eqref{eq:bbl-prop415} has remained uncharacterized.
 
-An immediate observation is that the polynomial $f_A(z)$ depends only on the principal minors of $A$, and is therefore invariant under the global symmetry group
+A first observation is that $f_A(z)$ depends only on the principal minors of $A$, so it is invariant under the global symmetry group
 \[
 \Ggrp_n := \Udiag_n \rtimes \{I, T\},
 \]
-acting on $\PSD_n(\CC)$ by diagonal unitary conjugation $A \mapsto U A U^*$ ($U \in \Udiag_n := \{\diag(u_1, \dots, u_n) : |u_k| = 1\}$) and transposition $A \mapsto A^T$. Already at $n = 2$, taking $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix} = U A U^*$ with $U = \diag(1, -1)$ gives $\tilde{f}_A = \tilde{f}_B$ (hence $\tilde{f}_A \unlhd \tilde{f}_B$) while $\det(B - A) = -4 < 0$, so $A \not\le B$. Thus the literal converse fails at $n=2$ by gauge non-uniqueness alone.
+acting on $\PSD_n(\CC)$ by diagonal unitary conjugation $A \mapsto U A U^*$ ($U \in \Udiag_n := \{\diag(u_1, \dots, u_n) : |u_k| = 1\}$) and transposition $A \mapsto A^T$, and on $\PSD_n(\RR)$ under the real diagonal sign group $\Sgrp_n := \{\diag(s_1, \dots, s_n) : s_k \in \{\pm 1\}\}$. Already at $n = 2$, taking $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix} = S A S$ ($S = \diag(1, -1)$) yields $\tilde{f}_A = \tilde{f}_B$ while $\det(B - A) = -4 < 0$, so the literal converse fails at $n = 2$ by gauge non-uniqueness alone.
 
-This observation immediately raises the genuine mathematical core of Question~4.1:
+The substantive mathematical problem behind Question~4.1 therefore asks:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
-\item \emph{Modulo the natural symmetry group $\Ggrp_n$:} Does $\tilde{f}_A \unlhd \tilde{f}_B$ imply $g \cdot A \le B$ for some $g \in \Ggrp_n$ (that is, $U A U^* \le B$ or $U A^T U^* \le B$ for some $U \in \Udiag_n$)?
-\item \emph{On the generic fiber-rigid locus:} What if $A$ and $B$ both lie in the open dense stratum of $\PSD_n(\CC)$ where each matrix is uniquely determined up to $\Ggrp_n$ by its principal minors (Loewy~\cite{Loewy86})?
-\item \emph{Exact characterization and structural repair:} What is the exact geometric characterization at $n=2$, where is the sharp dimensional threshold for failure modulo $\Ggrp_n$, and does an exact Loewner equivalence hold infinitesimally?
+\item \emph{Over $\PSD_n(\RR)$ modulo real sign symmetry $\Sgrp_n$:} Does $\tilde{f}_A \unlhd \tilde{f}_B$ imply $S A S \le B$ for some $S \in \Sgrp_n$?
+\item \emph{Over $\PSD_n(\CC)$ modulo $\Ggrp_n$:} Does $\tilde{f}_A \unlhd \tilde{f}_B$ imply $g \cdot A \le B$ for some $g \in \Ggrp_n$ (even when both $A$ and $B$ have rigid principal-minor fibers $\mathcal{F}(M) = \Ggrp_n \cdot M$)?
+\item \emph{Local and exact characterization:} What is the exact characterization at $n = 2$, and does a linearized Loewner characterization hold for infinitesimal proper-position perturbations in every dimension?
 \end{enumerate}
 
-We answer all three questions completely across all dimensions $n \ge 1$ (leaving only the intermediate case $n = 3$ modulo $\Ggrp_3$ explicitly open):
+Our main results resolve (1) completely across all $n \ge 1$, resolve (2) for $n = 1, 2$ and all $n \ge 4$ (isolating $n = 3$ modulo $\Ggrp_3$ via an exact reduction), and answer (3) sharply for all $n \ge 1$:
 \begin{itemize}[leftmargin=1.5em,itemsep=3pt]
-\item \textbf{Theorem~\ref{thm:n2} (Exact $n=2$ classification).} For $A, B \in \PSD_2(\CC)$, single-step proper position $f_A \ll f_B$ is equivalent to the existence of $U \in \Udiag_2$ with $B - U A U^* \succeq 0$ and $\rank(B - U A U^*) \le 1$, characterized explicitly by the two-sided inequality $(|\alpha|-|\beta|)^2 \le (b_1-a_1)(b_2-a_2) \le (|\alpha|+|\beta|)^2$ together with $b_1 \ge a_1, b_2 \ge a_2$. Remarkably, all three Rayleigh differences of $f_B + z_3 f_A$ share the exact same factored discriminant $\mathcal{D} = \big((b_1-a_1)(b_2-a_2) - (|\alpha|-|\beta|)^2\big)\big((b_1-a_1)(b_2-a_2) - (|\alpha|+|\beta|)^2\big)$. Passing to both the transitive closure $\unlhd'$ and its topological closure $\unlhd$ recovers the exact modulo-$\Udiag_2$ Loewner order $A^+ \le B^+$ (where $(M^+)_{ij} = |M_{ij}|$), proving along the way that $\unlhd'$ and $\unlhd$ coincide on $n=2$ determinantal measures with positive constant term.
-\item \textbf{Theorem~\ref{thm:fibers} (Sharp fiber-splitting threshold at $n=4$).} The principal-minor fiber $\mathcal{F}(A) = \{M \in \PSD_n(\CC) : f_M = f_A\}$ equals $\Ggrp_n \cdot A$ for all $n \le 3$ (including all zero-entry degenerate graphs). At $n = 4$, fiber rigidity breaks down even for strictly positive definite complete-graph matrices: we exhibit an explicit Gaussian-integer pair $(C_4, \widetilde{C}_4) \in \ZZ[i]^{4\times 4}$ whose $16$ principal minors are identically $(1, 4, 15, 52, 161)$ (so $f_{C_4} = f_{\widetilde{C}_4}$), yet whose Bargmann $3$-cycle invariants are $(+i,+i,+i,+i)$ versus $(+i,+i,-i,-i)$, placing them in distinct $\Ggrp_4$-orbits. At $n = 5$, a second purely combinatorial mechanism (cut-vertex partial transposition on a bowtie graph) produces another integer pair $(C_5, \widetilde{C}_5)$ with identical principal minors and distinct Bargmann invariants.
-\item \textbf{Theorem~\ref{thm:tunnel} and Corollary~\ref{cor:contractions} (Global refutation modulo $\Ggrp_n$ for all $n \ge 4$).} Crucially, fiber splitting at a codimension-$2$ locus does not merely produce equal polynomials $f_{C_4} = f_{\widetilde{C}_4}$: it creates a \emph{tunneling bridge} in the proper-position poset connecting pairs $(A_n, B_n)$ on the open dense Loewy-rigid stratum! Perturbing $C_n = C_4 \oplus 4 I_{n-4}$ downward and $\widetilde{C}_n = \widetilde{C}_4 \oplus 4 I_{n-4}$ upward by a single rank-$1$ matrix $\epsilon_n v_n v_n^T$ ($\epsilon_n = \frac{1}{10(n+11)}$) yields a strict length-$2$ chain
-\[
-f_{A_n} \ll f_{C_n} = f_{\widetilde{C}_n} \ll f_{B_n},
-\]
-with $A_4$ and $B_4$ each proved directly (via exhaustive $8$-sign inspection) to have rigid fibers $\mathcal{F}(A_4) = \Ggrp_4 \cdot A_4$ and $\mathcal{F}(B_4) = \Ggrp_4 \cdot B_4$, while every $\Ggrp_n$-aligned difference $B_n - U A_n U^*$ and $B_n - U A_n^T U^*$ has a uniform negative eigenvalue at most $-41/75$ for all $n \ge 4$ and all $U \in \Udiag_n$. Via the operator-monotone Cayley map $K = M(I+M)^{-1}$, the corresponding determinantal probability measures on $2^{[n]}$ satisfy $\det(I - K_{A_n} + K_{A_n} Z) \unlhd \det(I - K_{B_n} + K_{B_n} Z)$ while violating $g \cdot K_{A_n} \le K_{B_n}$ for all $g \in \Ggrp_n$.
-\item \textbf{Theorem~\ref{thm:infinitesimal} (Exact infinitesimal structural repair for all $n \ge 1$).} Globally, Question~4.1 fails modulo $\Ggrp_n$ for every $n \ge 4$. Infinitesimally, however, we prove an exact Loewner rigidity theorem in every dimension $n \ge 1$: for any real symmetric $A \in \PSD_n(\RR)$, the first-order proper-position tangent cone $\Kinf(A)$ coincides with $\PSD_n(\RR)$ if and only if the support graph $G(A)$ is connected (equivalently, $A$ is irreducible), and in general equals the direct sum of $\PSD$ cones on the connected components of $G(A)$. The proof combines a rank-$1$ resolvent degeneration with Kirchhoff's Matrix-Tree Theorem~\cite{Kirchhoff1847} and a non-cut-vertex degree induction that handles arbitrary off-diagonal signs.
+\item \textbf{Theorem~\ref{thm:n2} (Exact $n = 2$ classification).} For $A, B \in \PSD_2(\CC)$, single-step proper position $f_A \ll f_B$ is equivalent to $B - U A U^* \succeq 0$ of rank at most $1$ for some $U \in \Udiag_2$, characterized explicitly by $u := b_1 - a_1 \ge 0$, $v := b_2 - a_2 \ge 0$, and $(|\alpha| - |\beta|)^2 \le u v \le (|\alpha| + |\beta|)^2$. All three Rayleigh differences of $f_B + z_3 f_A$ share the factored discriminant $\mathcal{D} = (u v - (|\alpha| - |\beta|)^2)(u v - (|\alpha| + |\beta|)^2)$. Both $\unlhd'$ and its topological closure $\unlhd$ coincide with $U A U^* \le B$ for some $U \in \Udiag_2$ (equivalently $A^+ \le B^+$).
+\item \textbf{Theorem~\ref{thm:n3-real-complex} (Complete resolution over $\PSD_n(\RR)/\Sgrp_n$ and real-vs-complex split at $n = 3$).} Over real symmetric matrices modulo $\Sgrp_n = \{\pm 1\}^n$, the converse holds if and only if $n \le 2$. For every $n \ge 3$, the explicit integer matrices $A_n^{\RR} = A_3 \oplus I_{n-3}$ and $B_n^{\RR} = B_3 \oplus I_{n-3}$ satisfy single-step proper position $f_{A_n^{\RR}} \ll f_{B_n^{\RR}}$, yet $\max_{S \in \Sgrp_n} \lambda_{\min}(B_n^{\RR} - S A_n^{\RR} S) = -1 < 0$. Over $\CC$, the complex diagonal unitary $U_+ = \diag(1, e^{i\pi/3}, e^{-i\pi/3})$ yields a rank-$1$ PSD difference $B_3 - U_+ A_3 U_+^* = v_+ v_+^*$, separating the real and complex symmetry regimes sharply at $n = 3$.
+\item \textbf{Theorem~\ref{thm:fibers} (Principal-minor fiber threshold at $n = 4$).} The principal-minor fiber $\mathcal{F}(A) = \{M \in \PSD_n(\CC) : f_M = f_A\}$ equals $\Ggrp_n \cdot A$ for all $n \le 3$ (covering all zero-entry degenerate cases). At $n = 4$, fiber rigidity breaks down on strictly positive definite complete-graph matrices via the Gaussian-integer pair $(C_4, \widetilde{C}_4) \in \ZZ[i]^{4\times 4}$ (identical principal minors $(4, 15, 52, 161)$ and distinct Bargmann $3$-cycle invariants), and at $n = 5$ via a cut-vertex bowtie pair $(C_5, \widetilde{C}_5)$. While $n \le 3$ rigidity and the rank-$1$ off-diagonal block obstruction at $n = 4$ trace back to Engel-Schneider~\cite{ES80}, Hartfiel-Loewy~\cite{HL84}, and Loewy~\cite{Loewy86}, these explicit integer pairs provide the exact pivot needed for Theorem~\ref{thm:tunnel}.
+\item \textbf{Theorem~\ref{thm:tunnel} and Corollary~\ref{cor:contractions} (Global refutation modulo $\Ggrp_n$ for all $n \ge 4$).} Perturbing $C_n = C_4 \oplus 4 I_{n-4}$ downward and $\widetilde{C}_n = \widetilde{C}_4 \oplus 4 I_{n-4}$ upward by $\epsilon_n v_n v_n^T$ ($\epsilon_n = \frac{1}{10(n+11)}$) yields a strict length-$2$ chain $f_{A_n} \ll f_{C_n} = f_{\widetilde{C}_n} \ll f_{B_n}$ in which \emph{both} endpoints $A_n$ and $B_n$ are proved directly to have rigid fibers $\mathcal{F}(A_n) = \Ggrp_n \cdot A_n$ and $\mathcal{F}(B_n) = \Ggrp_n \cdot B_n$ for \emph{every} $n \ge 4$, yet every $\Ggrp_n$-aligned difference $B_n - U A_n U^*$ and $B_n - U A_n^T U^*$ has minimum eigenvalue at most $-41/75$. Via the Cayley transform $K = M(I+M)^{-1}$, the corresponding determinantal probability measure kernels refute the converse modulo $\Ggrp_n$ for all $n \ge 4$.
+\item \textbf{Theorem~\ref{thm:infinitesimal} (Infinitesimal connectedness dichotomy for all $n \ge 1$).} For every real symmetric $A \in \PSD_n(\RR)$, the first-order cone $\Kinf(A)$ equals the direct sum of $\PSD$ cones on the connected components of the support graph $G(A)$, and therefore equals $\PSD_n(\RR)$ if and only if $G(A)$ is connected. In the connected regime, $\Kinf(A)$ coincides with the convex hull of the actual single-step proper-position tangent cone $\Tll(A)$: $\conv(\Tll(A)) = \Kinf(A) = \PSD_n(\RR)$.
 \end{itemize}
 
 \begin{table}[t]
 \centering
-\caption{Complete dimensional landscape for Borcea-Br\"and\'en-Liggett Question~4.1.}
+\caption{Dimensional landscape for Borcea-Br\"and\'en-Liggett Question~4.1.}
 \label{tab:landscape}
 \footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}cllll@{}}
 \toprule
-Dim.\ $n$ & Literal & Mod $\Ggrp_n$ & Fiber $\mathcal{F}(A)$ & Infinitesimal $\Kinf(A)$ (real $A$) \\
+Dim.\ $n$ & Mod $\Sgrp_n$ ($\RR$) & Mod $\Ggrp_n$ ($\CC$) & Fiber $\mathcal{F}(A)$ & Infinitesimal $\Kinf(A)$ (real $A$) \\
 \midrule
 $n = 1$ & True & True & Rigid ($\{A\}$) & $\PSD_1(\RR)$ \\
-$n = 2$ & False ($\Udiag_2$) & \textbf{True} (Thm.~\ref{thm:n2}) & Rigid ($\Udiag_2 \cdot A$) & $\PSD_2(\RR) \iff G(A)$ connected \\
-$n = 3$ & False ($\Ggrp_3$) & \textbf{Open} (Prob.~\ref{prob:n3}) & Rigid ($\Ggrp_3 \cdot A$, Thm.~\ref{thm:fibers}) & $\PSD_3(\RR) \iff G(A)$ connected \\
-$n \ge 4$ & False ($\Ggrp_n$) & \textbf{False} (Thm.~\ref{thm:tunnel}) & Splits at $n=4$ (Thm.~\ref{thm:fibers}) & $\PSD_n(\RR) \iff G(A)$ connected \\
+$n = 2$ & \textbf{True} (Thm.~\ref{thm:n2}) & \textbf{True} (Thm.~\ref{thm:n2}) & Rigid ($\Udiag_2 \cdot A$) & $\PSD_2(\RR) \iff G(A)$ connected \\
+$n = 3$ & \textbf{False} (Thm.~\ref{thm:n3-real-complex}) & \textbf{Open} (Prob.~\ref{prob:n3}) & Rigid ($\Ggrp_3 \cdot A$, Thm.~\ref{thm:fibers}) & $\PSD_3(\RR) \iff G(A)$ connected \\
+$n \ge 4$ & \textbf{False} (Thm.~\ref{thm:n3-real-complex}) & \textbf{False} (Thm.~\ref{thm:tunnel}) & Splits at $n=4$ (Thm.~\ref{thm:fibers}) & $\PSD_n(\RR) \iff G(A)$ connected \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -151,10 +153,8 @@ Following~\cite[Theorem~4.11 and Definition~4.1]{BBL09}, two polynomials $f, g \
 
 On the set $\SR_n$ of strongly Rayleigh probability measures on $2^{[n]}$ (identified with their multiaffine real stable generating polynomials $g_\mu(z)$ having nonnegative coefficients and $g_\mu(1, \dots, 1) = 1$), Borcea, Br\"and\'en, and Liggett~\cite[Definition~4.1]{BBL09} define $\mu \unlhd' \nu$ if there exists a finite chain $g_\mu = g_0 \ll g_1 \ll \dots \ll g_\ell = g_\nu$ in $\SR_n$, and define $\mu \unlhd \nu$ as the topological closure of $\unlhd'$ in $\SR_n$: there exist sequences $\mu_j \to \mu$ and $\nu_j \to \nu$ in $\SR_n$ such that $\mu_j \unlhd' \nu_j$ for all $j$.
 
-We record three elementary lemmas that will be used repeatedly.
-
 \begin{lemma}[Positive-scaling invariance, cf.\ {\cite[Remark~4.1]{BBL09}}]\label{lem:scaling}
-For any $f, g \in \RR[z_1, \dots, z_n]$ and any scalars $c, d > 0$, we have $c f \ll d g \iff f \ll g$. In particular, for $A, B \in \PSD_n(\CC)$, $\tilde{f}_A \ll \tilde{f}_B \iff f_A \ll f_B$, and $\tilde{f}_A \unlhd' \tilde{f}_B \iff$ there exists a chain $f_A = h_0 \ll h_1 \ll \dots \ll h_\ell = f_B$ of nonzero multiaffine real stable polynomials with nonnegative coefficients.
+For any $f, g \in \RR[z_1, \dots, z_n]$ and any scalars $c, d > 0$, we have $c f \ll d g \iff f \ll g$. In particular, for $A, B \in \PSD_n(\CC)$, $\tilde{f}_A \ll \tilde{f}_B \iff f_A \ll f_B$, and $\tilde{f}_A \unlhd' \tilde{f}_B$ if and only if there exists a chain $f_A = h_0 \ll h_1 \ll \dots \ll h_\ell = f_B$ of nonzero multiaffine real stable polynomials with nonnegative coefficients.
 \end{lemma}
 
 \begin{proof}
@@ -191,18 +191,18 @@ Let $g, h$ be nonzero real stable polynomials in $\RR_{\ge 0}[z_1, \dots, z_n]$ 
 \end{lemma}
 
 \begin{proof}
-(a) Fix $j \in [n]$ and set $z_i = 1$ for all $i \neq j$. The univariate polynomials $G(t) := g(1, \dots, t, \dots, 1)$ and $H(t) := h(1, \dots, t, \dots, 1)$ have nonnegative coefficients and hence positive leading coefficients $a t^p$ and $b t^q$ ($a, b > 0$) with $p = \deg_{z_j}(g)$ and $q = \deg_{z_j}(h)$. By Theorem~4.11(3) of~\cite{BBL09} (setting $\lambda = e_j$, $\mu = \sum_{i \neq j} e_i$), we have $G \ll H$, so $W[H, G](t) := H'(t)G(t) - H(t)G'(t) = -W[G, H](t) \ge 0$ for all $t \in \RR$. As $t \to +\infty$, $H'(t)G(t) - H(t)G'(t) = (q - p) a b t^{p+q-1} + O(t^{p+q-2})$, forcing $q \ge p$.
+(a) Fix $j \in [n]$. Because $g$ and $h$ are nonzero with nonnegative coefficients, setting $z_i = 1$ for all $i \neq j$ yields nonzero univariate polynomials $G(t) := g(1, \dots, t, \dots, 1)$ and $H(t) := h(1, \dots, t, \dots, 1)$ with positive leading terms $a t^p$ and $b t^q$ ($a, b > 0$), where $p = \deg_{z_j}(g)$ and $q = \deg_{z_j}(h)$. By repeated real specialization (\cite[Remark~4.1]{BBL09}, since neither specialization vanishes identically), we have $G \ll H$, so $W[H, G](t) := H'(t)G(t) - H(t)G'(t) = -W[G, H](t) \ge 0$ for all $t \in \RR$. As $t \to +\infty$, $H'(t)G(t) - H(t)G'(t) = (q - p) a b t^{p+q-1} + O(t^{p+q-2})$, forcing $q \ge p$.
 
-(b) Suppose for contradiction that $g(0) = 0$. Since $g \not\equiv 0$ has nonnegative coefficients, choose a monomial $c z^\alpha$ ($c > 0$, $\alpha \in \ZZ_{\ge 0}^n \setminus \{0\}$) of minimal total degree $m := |\alpha| \ge 1$ appearing in $g$. Specializing $z_j = t$ for all $j \in [n]$ (using Theorem~4.11(3) with $\lambda = (1, \dots, 1)$ and $\mu = 0$) yields univariate polynomials $G(t) = c_m t^m + O(t^{m+1})$ ($c_m \ge c > 0$) and $H(t) = h(0) + O(t)$ ($h(0) > 0$) satisfying $G \ll H$, hence $H'(t)G(t) - H(t)G'(t) \ge 0$ for all $t \in \RR$. However, as $t \to 0^+$,
+(b) Suppose for contradiction that $g(0) = 0$. Since $g \not\equiv 0$ has nonnegative coefficients, choose a monomial $c z^\alpha$ ($c > 0$, $\alpha \in \ZZ_{\ge 0}^n \setminus \{0\}$) of minimal total degree $m := |\alpha| \ge 1$ appearing in $g$. Specializing $z_j = t$ for all $j \in [n]$ (Theorem~4.11(3) of~\cite{BBL09} with $\lambda = (1, \dots, 1) \in \RR_+^n$ and $\mu = 0$) yields univariate polynomials $G(t) = c_m t^m + O(t^{m+1})$ ($c_m \ge c > 0$) and $H(t) = h(0) + O(t)$ ($h(0) > 0$) satisfying $G \ll H$, hence $H'(t)G(t) - H(t)G'(t) \ge 0$ for all $t \in \RR$. However, as $t \to 0^+$,
 \[
 H'(t)G(t) - H(t)G'(t) = -m h(0) c_m t^{m-1} + O(t^m) < 0
 \]
 for sufficiently small $t > 0$ (and strictly negative at $t = 0$ if $m = 1$), a contradiction. Thus $g(0) > 0$.
 \end{proof}
 
-\section{Exact Classification at \texorpdfstring{$n = 2$}{n = 2}}\label{sec:n2}
+\section{Exact Classification at \texorpdfstring{$n = 2$}{n = 2} and Real-vs-Complex Split at \texorpdfstring{$n = 3$}{n = 3}}\label{sec:n2}
 
-For any $M \in \PSD_2(\CC)$, define its entrywise modulus matrix $M^+ := \begin{pmatrix} m_{11} & |m_{12}| \\ |m_{12}| & m_{22} \end{pmatrix} \in \PSD_2(\RR)$. Note that $M^+ = U M U^*$ for a diagonal unitary $U \in \Udiag_2$, and for $A, B \in \PSD_2(\CC)$ we have $\exists\, U \in \Udiag_2$ with $U A U^* \le B$ if and only if $A^+ \le B^+$ (indeed, $(B - U A U^*)_{12} = \beta - u_1 \bar{u}_2 \alpha$ has minimal modulus $||\beta| - |\alpha||$ precisely when $u_1 \bar{u}_2 \alpha$ is aligned with $\beta$, giving $\det(B - U A U^*) \le (b_1-a_1)(b_2-a_2) - (|\beta|-|\alpha|)^2 = \det(B^+ - A^+)$ with equality achieved at alignment).
+For any $M \in \PSD_2(\CC)$, define its entrywise modulus matrix $M^+ := \begin{pmatrix} m_{11} & |m_{12}| \\ |m_{12}| & m_{22} \end{pmatrix} \in \PSD_2(\RR)$. Note that $M^+ = U M U^*$ for some $U \in \Udiag_2$ (and $M^+ = S M S$ for some $S \in \Sgrp_2$ when $M \in \PSD_2(\RR)$), and for $A, B \in \PSD_2(\CC)$ we have $\exists\, U \in \Udiag_2$ with $U A U^* \le B$ if and only if $A^+ \le B^+$: indeed, $(B - U A U^*)_{12} = \beta - u_1 \bar{u}_2 \alpha$ achieves its minimum modulus $||\beta| - |\alpha||$ when $u_1 \bar{u}_2 \alpha$ aligns with $\beta$, giving $\det(B - U A U^*) \le (b_1-a_1)(b_2-a_2) - (|\beta|-|\alpha|)^2 = \det(B^+ - A^+)$ with equality at alignment.
 
 \begin{theorem}[Exact $n = 2$ classification]\label{thm:n2}
 Let $A = \begin{pmatrix} a_1 & \alpha \\ \bar{\alpha} & a_2 \end{pmatrix}$ and $B = \begin{pmatrix} b_1 & \beta \\ \bar{\beta} & b_2 \end{pmatrix}$ be matrices in $\PSD_2(\CC)$. Set $u := b_1 - a_1$ and $v := b_2 - a_2$.
@@ -223,7 +223,7 @@ Let $A = \begin{pmatrix} a_1 & \alpha \\ \bar{\alpha} & a_2 \end{pmatrix}$ and $
 \item there exists $U \in \Udiag_2$ such that $U A U^* \le B$;
 \item $A^+ \le B^+$ (equivalently $u \ge 0$, $v \ge 0$, and $u v \ge (|\alpha| - |\beta|)^2$).
 \end{enumerate}
-In particular, Question~4.1 fails literally at $n = 2$ (via diagonal unitary conjugation), holds modulo $\Udiag_2$, and holds unconditionally on entrywise nonnegative real symmetric $2 \times 2$ PSD matrices.
+In particular, Question~4.1 fails literally at $n = 2$ (via diagonal sign conjugation), holds modulo $\Udiag_2$ (and modulo $\Sgrp_2$ on $\PSD_2(\RR)$), and holds unconditionally on entrywise nonnegative matrices in $\PSD_2(\RR)$.
 \end{enumerate}
 \end{theorem}
 
@@ -235,7 +235,7 @@ f_B(z_1, z_2) = 1 + b_1 z_1 + b_2 z_2 + \Delta_B z_1 z_2.
 \]
 
 \emph{Proof of (a): (i) $\Rightarrow$ (iii).}
-Assume $f_A \ll f_B$, so $P(z_1, z_2, z_3) := f_B(z_1, z_2) + z_3 f_A(z_1, z_2)$ is a multiaffine real stable polynomial in three variables. By Br\"and\'en's Rayleigh characterization of multiaffine real stable polynomials~\cite[Theorem~5.6]{Branden07}, all three Rayleigh differences $\Delta_{13}(P)$, $\Delta_{23}(P)$, and $\Delta_{12}(P)$ are nonnegative on $\RR^3$. Evaluating $\Delta_{13}(P) = (\partial_1 P)(\partial_3 P) - P(\partial_1 \partial_3 P)$ gives the univariate quadratic in $x_2 \in \RR$:
+Assume $f_A \ll f_B$, so $P(z_1, z_2, z_3) := f_B(z_1, z_2) + z_3 f_A(z_1, z_2)$ is a multiaffine real stable polynomial in three variables. By Br\"and\'en's Rayleigh characterization~\cite[Theorem~5.6]{Branden07}, all three Rayleigh differences $\Delta_{13}(P)$, $\Delta_{23}(P)$, and $\Delta_{12}(P)$ are nonnegative on $\RR^3$. Evaluating $\Delta_{13}(P) = (\partial_1 P)(\partial_3 P) - P(\partial_1 \partial_3 P)$ gives the univariate quadratic in $x_2 \in \RR$:
 \[
 W_1(x_2) := (\partial_1 f_B) f_A - f_B (\partial_1 f_A) = c_2 x_2^2 + c_1 x_2 + c_0 \ge 0 \qquad \forall\, x_2 \in \RR,
 \]
@@ -247,46 +247,84 @@ c_0 = b_1 - a_1 = u.
 \]
 Setting $x_2 = 0$ yields $u = W_1(0) \ge 0$; symmetrically, evaluating $\Delta_{23}(P) = W_2(x_1)$ at $x_1 = 0$ yields $v = b_2 - a_2 = W_2(0) \ge 0$.
 
-A direct polynomial identity (verified symbolically and formalized over $\ZZ$ in Lean as \texttt{n2\us wronskian\us discriminant\us factorization}) gives the exact discriminant factorization
+A direct polynomial identity (formalized over $\ZZ$ in Lean as \texttt{n2\us wronskian\us discriminant\us factorization}) gives the discriminant factorization
 \begin{equation}\label{eq:disc-w1}
 \mathcal{D} := c_1^2 - 4 c_2 c_0 = \Big(u v - \big(|\alpha| - |\beta|\big)^2\Big)\Big(u v - \big(|\alpha| + |\beta|\big)^2\Big).
 \end{equation}
 We verify~\eqref{eq:n2-band} by splitting on $u = 0$ versus $u > 0$:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item If $u = 0$, then $c_0 = 0$, so $W_1(x_2) = c_2 x_2^2 + c_1 x_2 \ge 0$ for all $x_2 \in \RR$ forces $c_1 = 0$. Since $b_1 = a_1$, we compute $c_1 = (a_1 b_2 - |\beta|^2) - (a_1 a_2 - |\alpha|^2) - a_1(b_2 - a_2) = |\alpha|^2 - |\beta|^2$, so $|\alpha| = |\beta|$. Hence $(|\alpha| - |\beta|)^2 = 0 = u v \le (|\alpha| + |\beta|)^2$.
+\item If $u = 0$, then $c_0 = 0$, so $W_1(x_2) = c_2 x_2^2 + c_1 x_2 \ge 0$ for all $x_2 \in \RR$ forces $c_1 = 0$. Since $b_1 = a_1$, we have $c_1 = (a_1 b_2 - |\beta|^2) - (a_1 a_2 - |\alpha|^2) - a_1(b_2 - a_2) = |\alpha|^2 - |\beta|^2$, so $|\alpha| = |\beta|$. Hence $(|\alpha| - |\beta|)^2 = 0 = u v \le (|\alpha| + |\beta|)^2$.
 \item If $u > 0$, then $W_1(x_2) = c_2 x_2^2 + c_1 x_2 + u \ge 0$ for all $x_2 \in \RR$ forces $c_2 \ge 0$ and $\mathcal{D} = c_1^2 - 4 c_2 u \le 0$. Since $(|\alpha| - |\beta|)^2 \le (|\alpha| + |\beta|)^2$, the factorization~\eqref{eq:disc-w1} gives $\mathcal{D} \le 0 \iff (|\alpha| - |\beta|)^2 \le u v \le (|\alpha| + |\beta|)^2$.
 \end{itemize}
-(Remarkably, the third Rayleigh difference $\Delta_{12}(P) = |\alpha|^2 x_3^2 + (a_1 b_2 + b_1 a_2 - \Delta_A - \Delta_B) x_3 + |\beta|^2$ has the identical discriminant~\eqref{eq:disc-w1}, formalized in Lean as \texttt{n2\us delta12\us discriminant\us factorization}.)
+The third Rayleigh difference $\Delta_{12}(P) = |\alpha|^2 x_3^2 + (a_1 b_2 + b_1 a_2 - \Delta_A - \Delta_B) x_3 + |\beta|^2$ has the identical discriminant~\eqref{eq:disc-w1} (formalized in Lean as \texttt{n2\us delta12\us discriminant\us factorization}).
 
 \emph{Proof of (a): (iii) $\Rightarrow$ (ii).}
-Assume $u \ge 0$, $v \ge 0$, and~\eqref{eq:n2-band}. For any $U = \diag(1, e^{-i\theta}) \in \Udiag_2$, the off-diagonal entry of $B - U A U^*$ is $\beta - e^{i\theta} \alpha$. As $\theta$ ranges over $[0, 2\pi]$, the modulus $|\beta - e^{i\theta} \alpha|$ varies continuously over the closed interval $\big[\big||\alpha| - |\beta|\big|,\, |\alpha| + |\beta|\big]$. By~\eqref{eq:n2-band}, $\sqrt{u v}$ lies in this interval, so there exists $\theta \in [0, 2\pi]$ such that $|\beta - e^{i\theta} \alpha|^2 = u v$. For the corresponding $U = \diag(1, e^{-i\theta})$, we have $\diag(B - U A U^*) = (u, v) \ge (0, 0)$ and $\det(B - U A U^*) = u v - |\beta - e^{i\theta}\alpha|^2 = 0$, hence $B - U A U^* \succeq 0$ and $\rank(B - U A U^*) \le 1$.
+Assume $u \ge 0$, $v \ge 0$, and~\eqref{eq:n2-band}. For $U = \diag(1, e^{-i\theta}) \in \Udiag_2$, the off-diagonal entry of $B - U A U^*$ is $\beta - e^{i\theta} \alpha$. As $\theta$ varies over $[0, 2\pi]$, $|\beta - e^{i\theta} \alpha|$ ranges continuously over $\big[\big||\alpha| - |\beta|\big|,\, |\alpha| + |\beta|\big]$. By~\eqref{eq:n2-band}, $\sqrt{u v}$ lies in this interval, so there exists $\theta \in [0, 2\pi]$ with $|\beta - e^{i\theta} \alpha|^2 = u v$. For the corresponding $U$, $\diag(B - U A U^*) = (u, v) \ge (0, 0)$ and $\det(B - U A U^*) = u v - |\beta - e^{i\theta}\alpha|^2 = 0$, hence $B - U A U^* \succeq 0$ and $\rank(B - U A U^*) \le 1$.
 
 \emph{Proof of (a): (ii) $\Rightarrow$ (i).}
-If $B - U A U^* \succeq 0$ has rank at most $1$, Lemma~\ref{lem:rank1} yields $f_{U A U^*} \ll f_B$. Since $f_{U A U^*} = f_A$, we obtain $f_A \ll f_B$.
+If $B - U A U^* \succeq 0$ has rank at most $1$, Lemma~\ref{lem:rank1} gives $f_{U A U^*} \ll f_B$, and $f_{U A U^*} = f_A$.
 
 \emph{Proof of (b).}
-We establish the cycle (iii) $\Leftrightarrow$ (iv) $\Rightarrow$ (i) $\Rightarrow$ (ii) $\Rightarrow$ (iv).
+We establish (iii) $\Leftrightarrow$ (iv) $\Rightarrow$ (i) $\Rightarrow$ (ii) $\Rightarrow$ (iv). The equivalence (iii) $\Leftrightarrow$ (iv) was noted before the theorem.
 
-The equivalence (iii) $\Leftrightarrow$ (iv) was noted before the theorem.
+(iv) $\Rightarrow$ (i): If $A^+ \le B^+$, write $B^+ - A^+ = w_1 w_1^T + w_2 w_2^T$ ($w_1, w_2 \in \RR^2$) and set $M := A^+ + w_1 w_1^T \in \PSD_2(\RR)$. Applying Lemma~\ref{lem:rank1} twice gives $f_A = f_{A^+} \ll f_M \ll f_{B^+} = f_B$, so $\tilde{f}_A \unlhd' \tilde{f}_B$.
 
-(iv) $\Rightarrow$ (i): Assume $A^+ \le B^+$. Since $B^+ - A^+ \in \PSD_2(\RR)$ has rank at most $2$, write $B^+ - A^+ = w_1 w_1^T + w_2 w_2^T$ with $w_1, w_2 \in \RR^2$ and set $M := A^+ + w_1 w_1^T \in \PSD_2(\RR)$. Applying Lemma~\ref{lem:rank1} twice gives $f_A = f_{A^+} \ll f_M \ll f_{B^+} = f_B$, so $\tilde{f}_A \unlhd' \tilde{f}_B$ (in a chain of length at most $2$).
+(i) $\Rightarrow$ (ii) is immediate from Definition~4.1 of~\cite{BBL09}.
 
-(i) $\Rightarrow$ (ii) is immediate from Definition~4.1 of~\cite{BBL09} ($\unlhd$ is the closure of $\unlhd'$).
-
-(ii) $\Rightarrow$ (iv): First suppose $\tilde{f}_A \unlhd' \tilde{f}_B$, so there exists a chain $\tilde{f}_A = g_0 \ll g_1 \ll \dots \ll g_\ell = \tilde{f}_B$ in $\SR_2$. Because $g_\ell(0) = \tilde{f}_B(0) = \det(I + B)^{-1} > 0$, backward induction using Lemma~\ref{lem:deg-const}(b) gives $g_k(0) > 0$ for every $k = 0, 1, \dots, \ell$. Every $g_k \in \SR_2$ is multiaffine with nonnegative coefficients and $g_k(0) > 0$, so writing $g_k(z_1, z_2) = g_k(0)(1 + p_k z_1 + q_k z_2 + r_k z_1 z_2)$ with $p_k, q_k, r_k \ge 0$, the Rayleigh inequality $\Delta_{12}(g_k) = g_k(0)^2(p_k q_k - r_k) \ge 0$ (\cite[Theorem~5.6]{Branden07}) implies $p_k q_k \ge r_k$. Defining the real symmetric PSD matrix
+(ii) $\Rightarrow$ (iv): First suppose $\tilde{f}_A \unlhd' \tilde{f}_B$, with a chain $\tilde{f}_A = g_0 \ll g_1 \ll \dots \ll g_\ell = \tilde{f}_B$ in $\SR_2$. Since $g_\ell(0) = \det(I + B)^{-1} > 0$, backward induction using Lemma~\ref{lem:deg-const}(b) gives $g_k(0) > 0$ for all $k$. Writing $g_k(z_1, z_2) = g_k(0)(1 + p_k z_1 + q_k z_2 + r_k z_1 z_2)$ with $p_k, q_k, r_k \ge 0$, the Rayleigh inequality $\Delta_{12}(g_k) = g_k(0)^2(p_k q_k - r_k) \ge 0$ (\cite[Theorem~5.6]{Branden07}) implies $p_k q_k \ge r_k$. Defining
 \[
 M_k := \begin{pmatrix} p_k & \sqrt{p_k q_k - r_k} \\ \sqrt{p_k q_k - r_k} & q_k \end{pmatrix} \in \PSD_2(\RR),
 \]
-we have $M_k = M_k^+$, $g_k = g_k(0) f_{M_k}$, $M_0 = A^+$, and $M_\ell = B^+$. For each $k \in \{0, \dots, \ell-1\}$, Lemma~\ref{lem:scaling} gives $f_{M_k} \ll f_{M_{k+1}}$, so part~(a) yields $(M_{k+1})_{11} - (M_k)_{11} \ge 0$, $(M_{k+1})_{22} - (M_k)_{22} \ge 0$, and the lower bound of~\eqref{eq:n2-band}, which states precisely $M_k \le M_{k+1}$ (formalized in Lean as \texttt{n2\us lower\us bound\us implies\us loewner\us psd}). By transitivity of the Loewner order, $A^+ = M_0 \le M_1 \le \dots \le M_\ell = B^+$.
+we have $M_k = M_k^+$, $g_k = g_k(0) f_{M_k}$, $M_0 = A^+$, and $M_\ell = B^+$. For each $k$, Lemma~\ref{lem:scaling} gives $f_{M_k} \ll f_{M_{k+1}}$, so part~(a) gives $M_k \le M_{k+1}$ (formalized in Lean as \texttt{n2\us lower\us bound\us implies\us loewner\us psd}). By transitivity, $A^+ = M_0 \le M_\ell = B^+$.
 
-Finally, assume $\tilde{f}_A \unlhd \tilde{f}_B$ in the topological closure: there exist sequences $\mu_j \to \mu_A$ and $\nu_j \to \mu_B$ in $\SR_2$ with $\mu_j \unlhd' \nu_j$. Since $\tilde{f}_A(0) > 0$ and $\tilde{f}_B(0) > 0$, for all sufficiently large $j$ we have $g_{\mu_j}(0) > 0$ and $g_{\nu_j}(0) > 0$. By the exact same construction above, $g_{\mu_j} = g_{\mu_j}(0) f_{A^{(j)}}$ and $g_{\nu_j} = g_{\nu_j}(0) f_{B^{(j)}}$ for unique entrywise nonnegative matrices $A^{(j)}, B^{(j)} \in \PSD_2(\RR)$ satisfying $A^{(j)} \le B^{(j)}$ by the $\unlhd'$ case just proved. As $j \to \infty$, coefficientwise convergence of $g_{\mu_j} \to \tilde{f}_A$ and $g_{\nu_j} \to \tilde{f}_B$ with positive constant terms implies $A^{(j)} \to A^+$ and $B^{(j)} \to B^+$ entrywise. Because the cone $\PSD_2(\RR)$ is closed, $B^{(j)} - A^{(j)} \succeq 0$ yields $B^+ - A^+ \succeq 0$, i.e., $A^+ \le B^+$.
+Now assume $\tilde{f}_A \unlhd \tilde{f}_B$ in the topological closure: there exist sequences $\mu_j \to \mu_A$ and $\nu_j \to \mu_B$ in $\SR_2$ with $\mu_j \unlhd' \nu_j$. Since $\tilde{f}_A(0) > 0$ and $\tilde{f}_B(0) > 0$, for all sufficiently large $j$ we have $g_{\mu_j}(0) > 0$ and $g_{\nu_j}(0) > 0$, giving unique entrywise nonnegative matrices $A^{(j)}, B^{(j)} \in \PSD_2(\RR)$ with $g_{\mu_j} = g_{\mu_j}(0) f_{A^{(j)}}$, $g_{\nu_j} = g_{\nu_j}(0) f_{B^{(j)}}$, and $A^{(j)} \le B^{(j)}$ by the $\unlhd'$ case. As $j \to \infty$, $A^{(j)} \to A^+$ and $B^{(j)} \to B^+$ entrywise, so closedness of $\PSD_2(\RR)$ yields $A^+ \le B^+$.
 
-For the concluding remark, take $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$: then $A^+ = B^+$, so $\tilde{f}_A = \tilde{f}_B$, yet $\det(B - A) = -4 < 0$, so $A \not\le B$. If $A, B \in \PSD_2(\RR)$ are entrywise nonnegative, then $A^+ = A$ and $B^+ = B$, so $\tilde{f}_A \unlhd \tilde{f}_B \iff A \le B$.
+Finally, $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ and $B = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$ satisfy $\tilde{f}_A = \tilde{f}_B$ and $\det(B - A) = -4 < 0$; when $A, B \in \PSD_2(\RR)$ are entrywise nonnegative, $A^+ = A$ and $B^+ = B$.
 \end{proof}
 
 \begin{remark}[Strictness of the upper bound in Theorem~\ref{thm:n2}(a)]
-The upper bound $u v \le (|\alpha| + |\beta|)^2$ in~\eqref{eq:n2-band} reflects that a single proper-position step cannot exceed a rank-$1$ Loewner increment: for $A = I_2$ and $B = 4 I_2$ we have $A \le B$, hence $\tilde{f}_A \unlhd \tilde{f}_B$ (in two steps), yet $u v = 9 > 0 = (|\alpha|+|\beta|)^2$, so $f_{I_2} \not\ll f_{4 I_2}$.
+The upper bound $u v \le (|\alpha| + |\beta|)^2$ in~\eqref{eq:n2-band} reflects that a single proper-position step cannot exceed a rank-$1$ Loewner increment: for $A = I_2$ and $B = 4 I_2$ we have $A \le B$ (hence $\tilde{f}_A \unlhd \tilde{f}_B$ in two steps), yet $u v = 9 > 0 = (|\alpha|+|\beta|)^2$, so $f_{I_2} \not\ll f_{4 I_2}$.
 \end{remark}
+
+We now show that over the real symmetric cone $\PSD_n(\RR)$ modulo its natural real symmetry group $\Sgrp_n = \{\pm 1\}^n$, the converse fails sharply at $n = 3$ even in a single proper-position step, while complex diagonal unitaries rescue the same pair.
+
+\begin{theorem}[Real-vs-complex split at $n = 3$ and $\PSD_n(\RR)/\Sgrp_n$ resolution]\label{thm:n3-real-complex}
+Define the strictly positive definite integer matrices
+\begin{equation}\label{eq:A3-B3}
+A_3 := \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}, \qquad
+B_3 := \begin{pmatrix} 3 & 1 & 1 \\ 1 & 3 & -1 \\ 1 & -1 & 3 \end{pmatrix},
+\end{equation}
+and for every $n \ge 3$ set $A_n^{\RR} := A_3 \oplus I_{n-3}$ and $B_n^{\RR} := B_3 \oplus I_{n-3}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item $A_n^{\RR}, B_n^{\RR} \in \PSD_n(\RR)$ are strictly positive definite ($\spec(A_3) = \{1, 1, 4\}$, $\spec(B_3) = \{1, 4, 4\}$), and their real principal-minor fibers satisfy $\mathcal{F}(A_3) \cap \PSD_3(\RR) = \Sgrp_3 \cdot A_3$ and $\mathcal{F}(B_3) \cap \PSD_3(\RR) = \Sgrp_3 \cdot B_3$.
+\item Let $\omega := e^{i\pi/3} = (1 + i\sqrt{3})/2$ and $U_+ := \diag(1, \omega, \bar{\omega}) \oplus I_{n-3} \in \Udiag_n$. For the vector $v_+ := (1, \bar{\omega}, \omega, 0, \dots, 0)^T \in \CC^n$, we have the exact rank-$1$ identity
+\begin{equation}\label{eq:n3-complex-rescue}
+B_n^{\RR} - U_+ A_n^{\RR} U_+^* = v_+ v_+^* \succeq 0.
+\end{equation}
+In particular, $f_{A_n^{\RR}} \ll f_{B_n^{\RR}}$ in a single step (hence $\tilde{f}_{A_n^{\RR}} \unlhd' \tilde{f}_{B_n^{\RR}}$).
+\item For every real diagonal sign matrix $S \in \Sgrp_n = \{\pm 1\}^n$,
+\begin{equation}\label{eq:n3-real-obstruction}
+\max_{S \in \Sgrp_n} \lambda_{\min}\!\big(B_n^{\RR} - S A_n^{\RR} S\big) = -1 < 0.
+\end{equation}
+Moreover, the real positive contractions $K_{A_n^{\RR}} = A_n^{\RR}(I + A_n^{\RR})^{-1}$ and $K_{B_n^{\RR}} = B_n^{\RR}(I + B_n^{\RR})^{-1}$ satisfy $\det(I - K_{A_n^{\RR}} + K_{A_n^{\RR}} Z) \ll \det(I - K_{B_n^{\RR}} + K_{B_n^{\RR}} Z)$ while $S K_{A_n^{\RR}} S \not\le K_{B_n^{\RR}}$ for all $S \in \Sgrp_n$.
+\end{enumerate}
+Consequently, for real symmetric PSD matrices modulo real sign conjugation $\Sgrp_n$, the converse to~\eqref{eq:bbl-prop415} holds if and only if $n \le 2$.
+\end{theorem}
+
+\begin{proof}
+(i) The leading principal minors of $A_3$ and $B_3$ are $(2, 3, 4)$ and $(3, 8, 16)$, with $\det(I + A_3) = 20$ and $\det(I + B_3) = 50$. By Theorem~\ref{thm:fibers}(a) below (proved independently), $\mathcal{F}(M) = \Ggrp_3 \cdot M$ for $M \in \{A_3, B_3\}$. Since $A_3$ and $B_3$ are real symmetric with all entries nonzero, a matrix $U M U^*$ ($U = \diag(u_0, u_1, u_2) \in \Udiag_3$) is real if and only if $u_j \bar{u}_k \in \{\pm 1\}$ for all $j, k$, i.e., $u_0^{-1} U \in \Sgrp_3$; hence $\mathcal{F}(M) \cap \PSD_3(\RR) = \Sgrp_3 \cdot M$.
+
+(ii) Using $\omega^2 = \omega - 1$, $\bar{\omega} = 1 - \omega$, and $\bar{\omega}^2 = -\omega$, direct evaluation on the top-left $3 \times 3$ block gives
+\begin{align*}
+B_3 - \diag(1, \omega, \bar{\omega}) A_3 \diag(1, \bar{\omega}, \omega)
+&= \begin{pmatrix} 1 & 1 - \bar{\omega} & 1 - \omega \\ 1 - \omega & 1 & -1 - \omega^2 \\ 1 - \bar{\omega} & -1 - \bar{\omega}^2 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} 1 & \omega & \bar{\omega} \\ \bar{\omega} & 1 & -\omega \\ \omega & -\bar{\omega} & 1 \end{pmatrix}
+= \begin{pmatrix} 1 \\ \bar{\omega} \\ \omega \end{pmatrix} \begin{pmatrix} 1 & \omega & \bar{\omega} \end{pmatrix},
+\end{align*}
+establishing~\eqref{eq:n3-complex-rescue} (formalized over the Eisenstein integers $\ZZ[\omega]$ in Lean as \texttt{n3\us real\us vs\us complex\us split\us certificate}). Lemma~\ref{lem:rank1} yields $f_{A_n^{\RR}} = f_{U_+ A_n^{\RR} U_+^*} \ll f_{B_n^{\RR}}$.
+
+(iii) Let $S = \diag(s_0, \dots, s_{n-1}) \in \Sgrp_n$ ($s_k \in \{\pm 1\}$) and set $D := (B_n^{\RR} - S A_n^{\RR} S)[\{0,1,2\}]$. Then $D_{00} = D_{11} = D_{22} = 1$, while $D_{01} = 1 - s_0 s_1$, $D_{02} = 1 - s_0 s_2$, and $D_{12} = -1 - s_1 s_2$. Because $(s_0 s_1)(s_0 s_2)(s_1 s_2) = s_0^2 s_1^2 s_2^2 = +1$, it is impossible to have $s_0 s_1 = +1$, $s_0 s_2 = +1$, and $s_1 s_2 = -1$ simultaneously. Thus at least one off-diagonal entry of $D$ equals $\pm 2$, producing a $2 \times 2$ principal submatrix $\begin{pmatrix} 1 & \pm 2 \\ \pm 2 & 1 \end{pmatrix}$ with determinant $-3$ and minimum eigenvalue $-1$. By Cauchy interlacing, $\lambda_{\min}(B_n^{\RR} - S A_n^{\RR} S) \le -1$ for every $S \in \Sgrp_n$, with equality achieved at $S = I_n$ where $\spec(B_3 - A_3) = \{-1, 1, 3\}$ and $B_n^{\RR} - A_n^{\RR} = (B_3 - A_3) \oplus 0_{n-3}$. The contraction statement follows from operator monotonicity of $K \mapsto K(I - K)^{-1}$ (\cite[Lemma~4.14]{BBL09}) and commutativity with $K \mapsto S K S$. Combining with Theorem~\ref{thm:n2}(b) resolves the real modulo-$\Sgrp_n$ converse for all $n \ge 1$.
+\end{proof}
 
 \section{Principal-Minor Fiber Rigidity vs.\ Sharp Threshold at \texorpdfstring{$n = 4$}{n = 4}}\label{sec:fibers}
 
@@ -295,7 +333,7 @@ Throughout Sections~\ref{sec:fibers} and~\ref{sec:tunnel} and Appendix~\ref{app:
 \mathcal{F}(A) &:= \{M \in \PSD_n(\CC) : f_M(z) \equiv f_A(z)\} \\
 &\phantom{:}= \{M \in \PSD_n(\CC) : \det(M[S]) = \det(A[S]) \;\forall\, S \subseteq I_n\}.
 \end{align*}
-Clearly $\Ggrp_n \cdot A \subseteq \mathcal{F}(A)$, where $\Ggrp_n = \Udiag_n \rtimes \{I, T\}$ acts via $U A U^*$ and $U A^T U^*$. To detect orbit separation under $\Ggrp_n$, recall the \emph{Bargmann $3$-cycle invariant}~\cite{Bargmann64}
+Clearly $\Ggrp_n \cdot A \subseteq \mathcal{F}(A)$. To detect orbit separation under $\Ggrp_n$, recall the \emph{Bargmann $3$-cycle invariant}~\cite{Bargmann64}
 \begin{equation}\label{eq:bargmann}
 \Delta_{ijk}(M) := M_{ij} M_{jk} M_{ki} \qquad (i, j, k \in I_n).
 \end{equation}
@@ -346,39 +384,39 @@ yet $\widetilde{C}_4 \notin \Ggrp_4 \cdot C_4$, because their Bargmann $3$-cycle
 \[
 \det(A') = a_{00} a_{11} a_{22} - a_{00}|a_{12}|^2 - a_{11}|a_{02}|^2 - a_{22}|a_{01}|^2 + 2|a_{01}||a_{02}| \re(a'_{12}),
 \]
-and analogously for $\det(B')$. Since $\det(A') = \det(B')$ and $|a_{01}||a_{02}| > 0$, we obtain $\re(b'_{12}) = \re(a'_{12})$. Together with $|b'_{12}| = |a'_{12}|$, this forces $b'_{12} \in \{a'_{12}, \overline{a'_{12}}\}$. If $b'_{12} = a'_{12}$, then $B' = A'$ and $B = (U_2^* U_1) A (U_2^* U_1)^*$; if $b'_{12} = \overline{a'_{12}}$, then $B' = (A')^T$ and $B = (U_2^* \overline{U_1}) A^T (U_2^* \overline{U_1})^*$ (using $(U_1 A U_1^*)^T = \overline{U_1} A^T (\overline{U_1})^*$ for diagonal unitary $U_1$). In either case $B \in \Ggrp_3 \cdot A$. (See also Engel-Schneider~\cite{ES80}, Loewy~\cite{Loewy86}, and Rising-Kulesza-Taskar~\cite{RKT15} for algorithmic perspectives on principal-minor reconstruction.)
+and analogously for $\det(B')$. Since $\det(A') = \det(B')$ and $|a_{01}||a_{02}| > 0$, we obtain $\re(b'_{12}) = \re(a'_{12})$. Together with $|b'_{12}| = |a'_{12}|$, this forces $b'_{12} \in \{a'_{12}, \overline{a'_{12}}\}$. If $b'_{12} = a'_{12}$, then $B' = A'$ and $B = (U_2^* U_1) A (U_2^* U_1)^*$; if $b'_{12} = \overline{a'_{12}}$, then $B' = (A')^T$ and $B = (U_2^* \overline{U_1}) A^T (U_2^* \overline{U_1})^*$. In either case $B \in \Ggrp_3 \cdot A$. (See also Engel-Schneider~\cite{ES80}, Loewy~\cite{Loewy86}, and Rising-Kulesza-Taskar~\cite{RKT15}.)
 
-(b) Direct evaluation over $\ZZ[i]$ (verified in \texttt{verify\us zero\us float.py} and formalized in Lean as \texttt{c4\us all\us principal\us minors\us equal}, \texttt{c4\us sylvester\us positive\us definite}, and \texttt{c4\us bargmann\us invariants\us distinct}) confirms that every $1 \times 1$, $2 \times 2$, $3 \times 3$, and $4 \times 4$ principal minor of both $C_4$ and $\widetilde{C}_4$ equals $4$, $15$, $52$, and $161$, respectively. By Sylvester's criterion, $C_4, \widetilde{C}_4 \succ 0$. Computing the Bargmann invariants~\eqref{eq:bargmann} gives $\Delta_{012}(C_4) = \Delta_{013}(C_4) = \Delta_{023}(C_4) = \Delta_{123}(C_4) = i$, whereas $\Delta_{012}(\widetilde{C}_4) = \Delta_{013}(\widetilde{C}_4) = i$ and $\Delta_{023}(\widetilde{C}_4) = \Delta_{123}(\widetilde{C}_4) = -i$. Since $\Ggrp_4$ acts on the $4$-tuple of Bargmann invariants by either the identity or simultaneous complex conjugation, $\widetilde{C}_4 \notin \Ggrp_4 \cdot C_4$.
+(b) Direct evaluation over $\ZZ[i]$ (verified in \texttt{verify\us zero\us float.py} and formalized in Lean as \texttt{c4\us all\us principal\us minors\us equal}, \texttt{c4\us sylvester\us positive\us definite}, and \texttt{c4\us bargmann\us invariants\us distinct}) confirms that every $1 \times 1$, $2 \times 2$, $3 \times 3$, and $4 \times 4$ principal minor of both $C_4$ and $\widetilde{C}_4$ equals $4$, $15$, $52$, and $161$, respectively. By Sylvester's criterion, $C_4, \widetilde{C}_4 \succ 0$. Computing~\eqref{eq:bargmann} gives $\Delta_{012}(C_4) = \Delta_{013}(C_4) = \Delta_{023}(C_4) = \Delta_{123}(C_4) = i$, whereas $\Delta_{012}(\widetilde{C}_4) = \Delta_{013}(\widetilde{C}_4) = i$ and $\Delta_{023}(\widetilde{C}_4) = \Delta_{123}(\widetilde{C}_4) = -i$. Since $\Ggrp_4$ acts on the $4$-tuple of Bargmann invariants by either the identity or simultaneous complex conjugation, $\widetilde{C}_4 \notin \Ggrp_4 \cdot C_4$.
 
 (c) All $31$ nonempty principal minors of $C_5$ and $\widetilde{C}_5$ match identically, with Sylvester leading minors $(4, 15, 52, 193, 660) > 0$ and Bargmann invariants $(+i, +i)$ vs.\ $(-i, +i)$ (formalized in Lean as \texttt{bowtie\us c5\us all\us principal\us minors\us equal}).
 \end{proof}
 
 \begin{remark}[Connection to Loewy's 1986 rank-$1$ block obstruction]
-By Loewy's theorem~\cite{Loewy86} (building on Hartfiel-Loewy~\cite{HL84}), an irreducible Hermitian matrix $M$ whose every complementary off-diagonal block $M[S, S^c]$ ($2 \le |S| \le n-2$) has rank at least $2$ satisfies $\mathcal{F}(M) = \Ggrp_n \cdot M$. Our witness $C_4$ sits precisely on the codimension-$2$ Loewy singular locus: its off-diagonal $2 \times 2$ block $C_4[\{0,1\},\{2,3\}] = \begin{pmatrix} 1 & 1 \\ i & i \end{pmatrix}$ has determinant $0$ (rank $1$), permitting the simultaneous sign flip of the $\{2,3\}$ imaginary entry without altering any principal minor.
+By Loewy's theorem~\cite{Loewy86} (building on Hartfiel-Loewy~\cite{HL84}), an irreducible Hermitian matrix $M$ whose every complementary off-diagonal block $M[S, S^c]$ ($2 \le |S| \le n-2$) has rank at least $2$ satisfies $\mathcal{F}(M) = \Ggrp_n \cdot M$. Our witness $C_4$ lies on the complex hypersurface $\det M[\{0,1\},\{2,3\}] = 0$ (which has real codimension $2$ inside $\Herm_4(\CC)$ near $C_4$, since $\partial(\det M[\{0,1\},\{2,3\}])/\partial M_{02}|_{C_4} = (C_4)_{13} = i \neq 0$): its off-diagonal block $C_4[\{0,1\},\{2,3\}] = \begin{pmatrix} 1 & 1 \\ i & i \end{pmatrix}$ has rank $1$, permitting the sign flip of the $(2,3)$ imaginary entry without altering any principal minor.
 \end{remark}
 
 \section{Global Refutation Modulo \texorpdfstring{$\Ggrp_n$}{G\_n} for All \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:tunnel}
 
-We now show that fiber splitting at $(C_4, \widetilde{C}_4)$ destroys the converse to Borcea-Br\"and\'en-Liggett Proposition~4.15 \emph{even modulo $\Ggrp_n$} and \emph{even when both endpoints lie strictly inside the open dense generic Loewy-rigid stratum}.
+We now show that fiber splitting at $(C_4, \widetilde{C}_4)$ refutes the converse to Borcea-Br\"and\'en-Liggett Proposition~4.15 \emph{even modulo $\Ggrp_n$} and \emph{even when both endpoints $A_n, B_n$ have rigid principal-minor fibers $\mathcal{F}(A_n) = \Ggrp_n \cdot A_n$ and $\mathcal{F}(B_n) = \Ggrp_n \cdot B_n$ for every $n \ge 4$}.
 
 For every integer $n \ge 4$, define the block direct sums
 \[
 C_n := C_4 \oplus 4 I_{n-4}, \qquad \widetilde{C}_n := \widetilde{C}_4 \oplus 4 I_{n-4},
 \]
-the integer vector $v_n := (1, 2, 1, 3, 1, \dots, 1)^T \in \ZZ^n$ (with $\|v_n\|_2^2 = 1 + 4 + 1 + 9 + (n - 4) = n + 11$), the rational step parameter
+the integer vector $v_n := (1, 2, 1, 3, 1, \dots, 1)^T \in \ZZ^n$ (with $\|v_n\|_2^2 = n + 11$), the rational step parameter
 \begin{equation}\label{eq:eps-n}
 \epsilon_n := \frac{1}{10(n + 11)} \qquad \Big(\epsilon_4 = \frac{1}{150}\Big),
 \end{equation}
-and the explicit complete-graph rational Gaussian-integer pair
+and the complete-graph rational Gaussian-integer pair
 \begin{equation}\label{eq:An-Bn}
 A_n := C_n - \epsilon_n v_n v_n^T, \qquad B_n := \widetilde{C}_n + \epsilon_n v_n v_n^T.
 \end{equation}
 
-\begin{theorem}[Global refutation modulo $\Ggrp_n$ for all $n \ge 4$]\label{thm:tunnel}
+\begin{theorem}[Global refutation modulo $\Ggrp_n$ with fiber-rigid endpoints for all $n \ge 4$]\label{thm:tunnel}
 For every integer $n \ge 4$, the matrices $A_n, B_n \in \QQ[i]^{n \times n}$ defined in~\eqref{eq:An-Bn} satisfy:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=3pt]
 \item \textbf{Strict positive definiteness and complete-graph support.} Both $A_n$ and $B_n$ are strictly positive definite, with $\lambda_{\min}(A_n) \ge 3 - \sqrt{2} - \frac{1}{10} > 1.48$ and $\lambda_{\min}(B_n) \ge 3 - \sqrt{2} > 1.58$, and every entry $(A_n)_{jk}, (B_n)_{jk}$ ($0 \le j, k \le n-1$) is strictly nonzero.
-\item \textbf{Generic fiber rigidity at $n = 4$.} Both $A_4$ and $B_4$ have all three complementary $2 \times 2$ off-diagonal blocks nonsingular and satisfy $\mathcal{F}(A_4) = \Ggrp_4 \cdot A_4$ and $\mathcal{F}(B_4) = \Ggrp_4 \cdot B_4$.
+\item \textbf{Complete fiber rigidity for every $n \ge 4$.} Both $A_n$ and $B_n$ satisfy $\mathcal{F}(A_n) = \Ggrp_n \cdot A_n$ and $\mathcal{F}(B_n) = \Ggrp_n \cdot B_n$ for all $n \ge 4$. (At $n = 4$, all three complementary $2 \times 2$ off-diagonal blocks of $A_4$ and $B_4$ are also nonsingular.)
 \item \textbf{Strict length-$2$ proper-position chain.} The determinantal polynomials obey
 \begin{equation}\label{eq:length2-chain}
 f_{A_n} \ll f_{C_n} = f_{\widetilde{C}_n} \ll f_{B_n},
@@ -388,63 +426,52 @@ hence $\tilde{f}_{A_n} \unlhd' \tilde{f}_{B_n}$ (and $\tilde{f}_{A_n} \unlhd \ti
 \begin{equation}\label{eq:uniform-bound}
 \max\!\big(\lambda_{\min}(B_n - U A_n U^*),\;\lambda_{\min}(B_n - U A_n^T U^*)\big) \le -\frac{41}{75} < 0.
 \end{equation}
-In particular, $U A_n U^* \not\le B_n$ and $U A_n^T U^* \not\le B_n$ for all $U \in \Udiag_n$.
+In particular, $U A_n U^* \not\le B_n$ and $U A_n^T U^* \not\le B_n$ for all $U \in \Udiag_n$ (so no representatives in $\mathcal{F}(A_n)$ and $\mathcal{F}(B_n)$ are Loewner-ordered).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) By Theorem~\ref{thm:fibers}(b), $\lambda_{\min}(C_n) = \lambda_{\min}(\widetilde{C}_n) = \min(3 - \sqrt{2}, 4) = 3 - \sqrt{2} > 1.585$. The rank-$1$ perturbation satisfies $\|\epsilon_n v_n v_n^T\|_{\mathrm{op}} = \epsilon_n \|v_n\|_2^2 = \frac{1}{10}$. By Weyl's inequality,
+(i) By Theorem~\ref{thm:fibers}(b), $\lambda_{\min}(C_n) = \lambda_{\min}(\widetilde{C}_n) = \min(3 - \sqrt{2}, 4) = 3 - \sqrt{2} > 1.585$. Since $\|\epsilon_n v_n v_n^T\|_{\mathrm{op}} = \epsilon_n \|v_n\|_2^2 = \frac{1}{10}$, Weyl's inequality gives $\lambda_{\min}(A_n) \ge 3 - \sqrt{2} - \frac{1}{10} > 1.485 > 0$ and $\lambda_{\min}(B_n) \ge 3 - \sqrt{2} > 1.585 > 0$. For $0 \le j, k \le n-1$: if $j \ge 4$ or $k \ge 4$ with $j \neq k$, then $(A_n)_{jk} = -\epsilon_n v_j v_k < 0$ and $(B_n)_{jk} = +\epsilon_n v_j v_k > 0$; inside the $4 \times 4$ top-left block, all entries have modulus at least $1 - 9\epsilon_n \ge \frac{47}{50} > 0$.
+
+(ii) We prove $\mathcal{F}(M) = \Ggrp_n \cdot M$ for $M \in \{A_n, B_n\}$ directly for every $n \ge 4$, without invoking Loewy's theorem as a black box. Suppose $N \in \mathcal{F}(M)$. Matching $1 \times 1$ and $2 \times 2$ principal minors gives $N_{kk} = M_{kk}$ and $|N_{jk}| = |M_{jk}| > 0$ for all $j, k \in I_n$. Notice that every entry in row $0$ of $M$ is strictly real and nonzero ($M_{0j} = 1 \mp \epsilon_n v_j > 0$ for $j \in \{1, 2, 3\}$ and $M_{0j} = \mp \epsilon_n \neq 0$ for $j \ge 4$). Choose $U \in \Udiag_n$ with $u_0 = 1$ so that $N' := U N U^*$ satisfies $N'_{0j} = M_{0j} \in \RR \setminus \{0\}$ for every $j \in \{1, \dots, n-1\}$.
+
+For every pair $1 \le j < k \le n-1$, matching the $3 \times 3$ principal minor of $N'$ and $M$ on $\{0, j, k\}$ forces
 \[
-\lambda_{\min}(A_n) \ge 3 - \sqrt{2} - \frac{1}{10} > 1.485 > 0, \qquad
-\lambda_{\min}(B_n) \ge \lambda_{\min}(\widetilde{C}_n) = 3 - \sqrt{2} > 1.585 > 0.
+2 M_{0j} M_{0k} \re(N'_{jk}) = 2 M_{0j} M_{0k} \re(M_{jk}) \implies \re(N'_{jk}) = \re(M_{jk}).
 \]
-For every pair $0 \le j, k \le n-1$: if $j, k \ge 4$ with $j \neq k$, $(A_n)_{jk} = -\epsilon_n \neq 0$ and $(B_n)_{jk} = +\epsilon_n \neq 0$; if one index is in $\{0,1,2,3\}$ and the other in $\{4, \dots, n-1\}$, the entry is $\mp \epsilon_n v_j \neq 0$; and inside the $4 \times 4$ top-left block, all entries have modulus at least $1 - 9\epsilon_n \ge 1 - \frac{9}{150} = \frac{47}{50} > 0$.
+Whenever $k \ge 4$ (and $1 \le j < k$), the entry $M_{jk} = \mp \epsilon_n v_j v_k$ is purely real, so $|N'_{jk}| = |M_{jk}| = |\re(N'_{jk})|$ forces $\im(N'_{jk}) = 0$ and hence $N'_{jk} = M_{jk}$ uniquely. For the remaining three complex entries $(j, k) \in \{(1,2), (1,3), (2,3)\}$, $|N'_{jk}| = |M_{jk}|$ and $\re(N'_{jk}) = \re(M_{jk})$ restrict $N'_{jk} \in \{M_{jk}, \overline{M_{jk}}\}$ independently, leaving at most $2^3 = 8$ candidates indexed by $(\sigma_{12}, \sigma_{13}, \sigma_{23}) \in \{\pm 1\}^3$ (where $\sigma_{jk} = -1$ conjugates $M_{jk}$).
 
-(ii) We prove $\mathcal{F}(M) = \Ggrp_4 \cdot M$ for $M \in \{A_4, B_4\}$ completely self-contained, without invoking Loewy's theorem as a black box. Suppose $N \in \mathcal{F}(M)$. Matching $1 \times 1$ and $2 \times 2$ minors gives $N_{kk} = M_{kk}$ and $|N_{jk}| = |M_{jk}| > 0$ for all $j, k \in \{0,1,2,3\}$. Note that row $0$ of $M$ has strictly positive real entries: $M_{0j} = 1 \mp \frac{v_j}{150} > 0$ for $j = 1, 2, 3$. Choose $U \in \Udiag_4$ so that $N' := U N U^*$ satisfies $N'_{0j} = |M_{0j}| = M_{0j} > 0$ for $j = 1, 2, 3$. For each pair $1 \le j < k \le 3$, equating the $3 \times 3$ principal minor of $N'$ and $M$ on $\{0, j, k\}$ forces $\re(N'_{jk}) = \re(M_{jk})$ (because $N'_{0j} N'_{0k} = M_{0j} M_{0k} > 0$). Combined with $|N'_{jk}| = |M_{jk}|$, this forces $N'_{jk} \in \{M_{jk}, \overline{M_{jk}}\}$ independently for $(j, k) \in \{(1,2), (1,3), (2,3)\}$, leaving at most $2^3 = 8$ candidates. Direct exact arithmetic over $\QQ[i]$ (tabulated completely in Appendix~\ref{app:certs} and formalized in Lean as \texttt{a4\us b4\us eight\us sign\us fiber\us rigidity}) shows that all $6$ non-uniform sign flips strictly alter the $\{1, 2, 3\}$ principal minor of both $A_4$ and $B_4$. The only two surviving candidates are $N' = M$ and $N' = M^T$, proving $\mathcal{F}(M) = \Ggrp_4 \cdot M$. Moreover, all three complementary $2 \times 2$ off-diagonal blocks of $A_4$ and $B_4$ have nonzero determinants (Appendix~\ref{app:certs}; Lean theorem \texttt{a4\us b4\us sylvester\us and\us blocks}), confirming independently that both matrices lie in Loewy's generic rigid stratum.
+Evaluating the $\{1, 2, 3\}$ principal minor of all $8$ candidates symbolically in $\epsilon_n$ (using $M_{12} = \mp 2\epsilon_n + i$, $M_{13} = \mp 6\epsilon_n + i$, and $M_{23} = \mp 3\epsilon_n \pm i$, verified in \texttt{verify\us zero\us float.py} and formalized for every integer $E = 10(n+11) \ge 1$ in Lean as \texttt{all\us n\us ge\us 4\us symbolic\us fiber\us rigidity}) gives the exact linear discrepancies
+\begin{align*}
+\Delta m_{\{1,2,3\}}(A_n^{(\sigma)}) &= 2\epsilon_n\big(6(\sigma_{12}\sigma_{23} - 1) - 3(\sigma_{12}\sigma_{13} - 1) - 2(\sigma_{23}\sigma_{13} - 1)\big), \\
+\Delta m_{\{1,2,3\}}(B_n^{(\sigma)}) &= 2\epsilon_n\big(6(\sigma_{12}\sigma_{23} - 1) + 3(\sigma_{12}\sigma_{13} - 1) - 2(\sigma_{23}\sigma_{13} - 1)\big).
+\end{align*}
+For the $6$ non-uniform sign tuples $(\sigma_{12}, \sigma_{13}, \sigma_{23}) \notin \{(+1,+1,+1), (-1,-1,-1)\}$, these evaluate to $\{-16\epsilon_n, +20\epsilon_n, -12\epsilon_n\}$ for $A_n$ and $\{-16\epsilon_n, -4\epsilon_n, -36\epsilon_n\}$ for $B_n$, all strictly nonzero since $\epsilon_n > 0$. Hence only $N' = M$ and $N' = M^T$ (every entry outside $\{1,2,3\}^2$ is real) survive, proving $\mathcal{F}(M) = \Ggrp_n \cdot M$ for every $n \ge 4$. At $n = 4$, all three complementary $2 \times 2$ off-diagonal blocks of $A_4$ and $B_4$ are also nonsingular (Appendix~\ref{app:certs}; Lean theorem \texttt{a4\us b4\us sylvester\us and\us blocks}).
 
-(iii) By construction, $C_n - A_n = \epsilon_n v_n v_n^T \succeq 0$ and $B_n - \widetilde{C}_n = \epsilon_n v_n v_n^T \succeq 0$ both have rank $1$. Lemma~\ref{lem:rank1} gives $f_{A_n} \ll f_{C_n}$ and $f_{\widetilde{C}_n} \ll f_{B_n}$. Because $f_{C_n}(z) = f_{C_4}(z_0,\dots,z_3)\prod_{k=4}^{n-1} (1+4 z_k) = f_{\widetilde{C}_4}(z_0,\dots,z_3)\prod_{k=4}^{n-1} (1+4 z_k) = f_{\widetilde{C}_n}(z)$ by Theorem~\ref{thm:fibers}(b), we obtain the length-$2$ chain~\eqref{eq:length2-chain}, hence $\tilde{f}_{A_n} \unlhd' \tilde{f}_{B_n}$ and $\tilde{f}_{A_n} \unlhd \tilde{f}_{B_n}$. Strictness follows from $\Tr(B_n) - \Tr(A_n) = 2\epsilon_n \|v_n\|_2^2 = \frac{1}{5} > 0$.
+(iii) Since $C_n - A_n = \epsilon_n v_n v_n^T \succeq 0$ and $B_n - \widetilde{C}_n = \epsilon_n v_n v_n^T \succeq 0$ both have rank $1$, Lemma~\ref{lem:rank1} gives $f_{A_n} \ll f_{C_n}$ and $f_{\widetilde{C}_n} \ll f_{B_n}$. Because $f_{C_n}(z) = f_{C_4}(z_0,\dots,z_3)\prod_{k=4}^{n-1} (1+4 z_k) = f_{\widetilde{C}_n}(z)$ by Theorem~\ref{thm:fibers}(b), we obtain~\eqref{eq:length2-chain}, hence $\tilde{f}_{A_n} \unlhd' \tilde{f}_{B_n}$ and $\tilde{f}_{A_n} \unlhd \tilde{f}_{B_n}$. Strictness follows from $\Tr(B_n) - \Tr(A_n) = 2\epsilon_n \|v_n\|_2^2 = \frac{1}{5} > 0$.
 
-(iv) Write $E := 10(n + 11) \ge 150$, so $\epsilon_n = 1/E \le 1/150$, and fix the threshold $T := 2/3$. Let $U = \diag(u_0, \dots, u_{n-1}) \in \Udiag_n$ ($|u_k| = 1$). By Cauchy interlacing, for any Hermitian matrix $M$ and any pair of indices $j < k$, the $2 \times 2$ principal submatrix $M[\{j, k\}]$ gives the elementary bound
+(iv) Write $E := 10(n + 11) \ge 150$, so $\epsilon_n = 1/E \le 1/150$, and fix the threshold $T := 2/3$. Let $U = \diag(u_0, \dots, u_{n-1}) \in \Udiag_n$ ($|u_k| = 1$). By Cauchy interlacing, for any Hermitian matrix $M$ and any pair $j < k$,
 \begin{equation}\label{eq:2x2-eig}
 \lambda_{\min}(M) \le \lambda_{\min}\big(M[\{j, k\}]\big)
 = \frac{M_{jj} + M_{kk}}{2} - \sqrt{\left(\frac{M_{jj} - M_{kk}}{2}\right)^2 + |M_{jk}|^2}
 \le \frac{M_{jj} + M_{kk}}{2} - |M_{jk}|.
 \end{equation}
-Notice that for both $M := B_n - U A_n U^*$ and $M' := B_n - U A_n^T U^*$, the diagonal entries are identical: $M_{kk} = M'_{kk} = 2\epsilon_n v_k^2$, so $M_{00} = 2\epsilon_n$, $M_{11} = 8\epsilon_n$, $M_{22} = 2\epsilon_n$, and $M_{33} = 18\epsilon_n$.
+For both $M := B_n - U A_n U^*$ and $M' := B_n - U A_n^T U^*$, the diagonal entries are $M_{kk} = M'_{kk} = 2\epsilon_n v_k^2$, so $M_{00} = 2\epsilon_n$, $M_{11} = 8\epsilon_n$, $M_{22} = 2\epsilon_n$, and $M_{33} = 18\epsilon_n$.
 
 \emph{Branch 1: $M = B_n - U A_n U^*$ on the triangle $\{0, 2, 3\}$.}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item If $|1 - u_0 \bar{u}_2| \ge T$: since $M_{02} = (1+\epsilon_n) - u_0 \bar{u}_2 (1-\epsilon_n) = (1-\epsilon_n)(1 - u_0\bar{u}_2) + 2\epsilon_n$, the reverse triangle inequality gives $|M_{02}| \ge (1-\epsilon_n)T - 2\epsilon_n$, so~\eqref{eq:2x2-eig} on $\{0,2\}$ yields
-\[
-\lambda_{\min}(M) \le 2\epsilon_n - \big((1-\epsilon_n)T - 2\epsilon_n\big) = \frac{12 - 2(E - 1)}{3E} \le -\frac{143}{225}.
-\]
-\item If $|1 - u_0 \bar{u}_3| \ge T$: since $M_{03} = (1+3\epsilon_n) - u_0 \bar{u}_3 (1-3\epsilon_n) = (1-3\epsilon_n)(1 - u_0\bar{u}_3) + 6\epsilon_n$, we have $|M_{03}| \ge (1-3\epsilon_n)T - 6\epsilon_n$, so~\eqref{eq:2x2-eig} on $\{0,3\}$ yields
-\[
-\lambda_{\min}(M) \le 10\epsilon_n - \big((1-3\epsilon_n)T - 6\epsilon_n\big) = \frac{48 - 2(E - 3)}{3E} \le -\frac{41}{75}.
-\]
-\item Otherwise, both $|1 - u_0\bar{u}_2| < T$ and $|1 - u_0\bar{u}_3| < T$. Then
-\[
-|1 - u_2 \bar{u}_3| = |u_0 \bar{u}_2 - u_0 \bar{u}_3| \le |1 - u_0 \bar{u}_2| + |1 - u_0 \bar{u}_3| < 2T,
-\]
-and therefore $|1 + u_2 \bar{u}_3| = |2 - (1 - u_2 \bar{u}_3)| > 2 - 2T = 2/3$. On the $(2,3)$ entry, $B_{23} = 3\epsilon_n - i$ and $A_{23} = -3\epsilon_n + i = -B_{23}$, so $M_{23} = (3\epsilon_n - i)(1 + u_2\bar{u}_3)$ factors exactly! Hence $|M_{23}| = \sqrt{1 + 9\epsilon_n^2}\,|1 + u_2 \bar{u}_3| > 2 - 2T$, and~\eqref{eq:2x2-eig} on $\{2,3\}$ yields
-\[
-\lambda_{\min}(M) \le 10\epsilon_n - (2 - 2T) = \frac{30 - 2E}{3E} \le -\frac{3}{5}.
-\]
+\item If $|1 - u_0 \bar{u}_2| \ge T$: since $M_{02} = (1-\epsilon_n)(1 - u_0\bar{u}_2) + 2\epsilon_n$, we have $|M_{02}| \ge (1-\epsilon_n)T - 2\epsilon_n$, so~\eqref{eq:2x2-eig} on $\{0,2\}$ gives $\lambda_{\min}(M) \le 2\epsilon_n - ((1-\epsilon_n)T - 2\epsilon_n) = \frac{12 - 2(E - 1)}{3E} \le -\frac{143}{225}$.
+\item If $|1 - u_0 \bar{u}_3| \ge T$: since $M_{03} = (1-3\epsilon_n)(1 - u_0\bar{u}_3) + 6\epsilon_n$, we have $|M_{03}| \ge (1-3\epsilon_n)T - 6\epsilon_n$, so~\eqref{eq:2x2-eig} on $\{0,3\}$ gives $\lambda_{\min}(M) \le 10\epsilon_n - ((1-3\epsilon_n)T - 6\epsilon_n) = \frac{48 - 2(E - 3)}{3E} \le -\frac{41}{75}$.
+\item Otherwise, $|1 - u_0\bar{u}_2| < T$ and $|1 - u_0\bar{u}_3| < T$, so $|1 - u_2 \bar{u}_3| = |u_0\bar{u}_2 - u_0\bar{u}_3| < 2T$ and $|1 + u_2 \bar{u}_3| > 2 - 2T = 2/3$. Since $B_{23} = 3\epsilon_n - i = -A_{23}$, we have the exact factorization $M_{23} = (3\epsilon_n - i)(1 + u_2\bar{u}_3)$, whence $|M_{23}| = \sqrt{1 + 9\epsilon_n^2}\,|1 + u_2\bar{u}_3| > 2 - 2T$ and~\eqref{eq:2x2-eig} on $\{2,3\}$ gives $\lambda_{\min}(M) \le 10\epsilon_n - (2 - 2T) = \frac{30 - 2E}{3E} \le -\frac{3}{5}$.
 \end{itemize}
 
 \emph{Branch 2: $M' = B_n - U A_n^T U^*$ on the triangle $\{0, 1, 2\}$.}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item If $|1 - u_0 \bar{u}_1| \ge T$: since $M'_{01} = (1+2\epsilon_n) - u_0\bar{u}_1(1-2\epsilon_n) = (1-2\epsilon_n)(1-u_0\bar{u}_1) + 4\epsilon_n$, we obtain from $\{0,1\}$ that
-\[
-\lambda_{\min}(M') \le 5\epsilon_n - \big((1-2\epsilon_n)T - 4\epsilon_n\big) = \frac{27 - 2(E - 2)}{3E} \le -\frac{269}{450}.
-\]
-\item If $|1 - u_0 \bar{u}_2| \ge T$: since $(A_n^T)_{02} = (A_n)_{20} = (A_n)_{02}$, the $\{0,2\}$ entry matches Branch~1 identically, giving $\lambda_{\min}(M') \le -\frac{143}{225}$.
-\item Otherwise, $|1 - u_0\bar{u}_1| < T$ and $|1 - u_0\bar{u}_2| < T$, so $|1 + u_1 \bar{u}_2| > 2 - 2T = 2/3$. Here $B_{12} = 2\epsilon_n + i$ and $(A_n^T)_{12} = (A_n)_{21} = -2\epsilon_n - i = -B_{12}$, so $M'_{12} = (2\epsilon_n + i)(1 + u_1 \bar{u}_2)$ factors exactly! Thus $|M'_{12}| \ge |1 + u_1\bar{u}_2| > 2 - 2T$, and~\eqref{eq:2x2-eig} on $\{1,2\}$ yields
-\[
-\lambda_{\min}(M') \le 5\epsilon_n - (2 - 2T) = \frac{15 - 2E}{3E} \le -\frac{19}{30}.
-\]
+\item If $|1 - u_0 \bar{u}_1| \ge T$: $M'_{01} = (1-2\epsilon_n)(1-u_0\bar{u}_1) + 4\epsilon_n$ gives $\lambda_{\min}(M') \le 5\epsilon_n - ((1-2\epsilon_n)T - 4\epsilon_n) = \frac{27 - 2(E - 2)}{3E} \le -\frac{269}{450}$.
+\item If $|1 - u_0 \bar{u}_2| \ge T$: $(A_n^T)_{02} = (A_n)_{02}$, giving $\lambda_{\min}(M') \le -\frac{143}{225}$ as in Branch~1.
+\item Otherwise, $|1 + u_1 \bar{u}_2| > 2 - 2T = 2/3$. Since $B_{12} = 2\epsilon_n + i = -(A_n^T)_{12}$, $M'_{12} = (2\epsilon_n + i)(1 + u_1\bar{u}_2)$ gives $|M'_{12}| > 2 - 2T$, and~\eqref{eq:2x2-eig} on $\{1,2\}$ yields $\lambda_{\min}(M') \le 5\epsilon_n - (2 - 2T) = \frac{15 - 2E}{3E} \le -\frac{19}{30}$.
 \end{itemize}
-All five rational upper bounds decrease monotonically in $E \ge 150$ and are bounded above by $\max\!\big(-\frac{143}{225}, -\frac{41}{75}, -\frac{3}{5}, -\frac{269}{450}, -\frac{19}{30}\big) = -\frac{41}{75}$ (formalized for all integers $n \ge 4$ in Lean as \texttt{uniform\us spectral\us obstruction\us rational\us core}). This establishes~\eqref{eq:uniform-bound}.
+All five rational bounds decrease monotonically in $E \ge 150$ and are bounded above by $-\frac{41}{75}$ (formalized for all integers $n \ge 4$ in Lean as \texttt{uniform\us spectral\us obstruction\us rational\us core}).
 \end{proof}
 
 \begin{corollary}[Determinantal probability measures and positive contractions]\label{cor:contractions}
@@ -456,34 +483,36 @@ For every $n \ge 4$, define the positive contractions $K_{A_n} := A_n(I + A_n)^{
 \end{corollary}
 
 \begin{proof}
-For any $M \in \PSD_n(\CC)$ with $K_M = M(I+M)^{-1}$, we have $I - K_M = (I+M)^{-1}$ and therefore $\det(I - K_M + K_M Z) = \det(I+M)^{-1}\det(I + M Z) = \tilde{f}_M(z)$. Hence Theorem~\ref{thm:tunnel}(iii) gives $\det(I - K_{A_n} + K_{A_n} Z) \unlhd' \det(I - K_{B_n} + K_{B_n} Z)$. On the other hand, the inverse Cayley map $K \mapsto K(I - K)^{-1} = (I - K)^{-1} - I$ is operator monotone on $\{0 \preceq K \prec I\}$ (\cite[Lemma~4.14]{BBL09}) and commutes with both diagonal unitary conjugation $K \mapsto U K U^*$ and transposition $K \mapsto K^T$. Consequently, $U K_{A_n} U^* \le K_{B_n}$ (resp.\ $U K_{A_n}^T U^* \le K_{B_n}$) would imply $U A_n U^* \le B_n$ (resp.\ $U A_n^T U^* \le B_n$), contradicting Theorem~\ref{thm:tunnel}(iv).
+Since $I - K_M = (I+M)^{-1}$, $\det(I - K_M + K_M Z) = \tilde{f}_M(z)$, so Theorem~\ref{thm:tunnel}(iii) gives the proper-position inequality. The inverse Cayley map $K \mapsto K(I - K)^{-1}$ is operator monotone on $\{0 \preceq K \prec I\}$ (\cite[Lemma~4.14]{BBL09}) and commutes with $K \mapsto U K U^*$ and $K \mapsto K^T$, so any $\Ggrp_n$-aligned Loewner ordering of $K_{A_n}$ and $K_{B_n}$ would contradict Theorem~\ref{thm:tunnel}(iv).
 \end{proof}
 
-\section{Infinitesimal Loewner Rigidity and Connectedness Dichotomy}\label{sec:infinitesimal}
+\section{Infinitesimal Connectedness Dichotomy for Real Symmetric Matrices}\label{sec:infinitesimal}
 
-Theorem~\ref{thm:tunnel} rules out a global Loewner converse to Proposition~4.15 for all $n \ge 4$. We now show that at the infinitesimal level, a sharp and complete structural repair holds across \emph{all} dimensions $n \ge 1$, governed purely by the connectivity of the support graph.
+While the global converse fails modulo $\Sgrp_n$ for $n \ge 3$ and modulo $\Ggrp_n$ for $n \ge 4$, an exact linearized Loewner characterization holds for real symmetric matrices across all dimensions $n \ge 1$, governed by the connectivity of the support graph.
 
-For $A \in \PSD_n(\RR)$ and $Z \in \HH^n_{\diag}$, we have $\im(Z^{-1} + A) = \im(Z^{-1}) = -\diag(\im(z_k)/|z_k|^2) \prec 0$, so $Z^{-1} + A$ is invertible and $f_A(z) = \det(Z)\det(Z^{-1}+A) \neq 0$. For any real symmetric direction $H \in \Sym_n(\RR)$, differentiating $t \mapsto f_{A + tH}(z)/f_A(z)$ at $t = 0$ gives
-\begin{equation}\label{eq:first-var}
-\left.\frac{d}{dt}\right|_{t=0} \frac{f_{A + t H}(z)}{f_A(z)}
-= \Tr\!\big((I + A Z)^{-1} H Z\big)
-= \Tr\!\big((Z^{-1} + A)^{-1} H\big).
-\end{equation}
-If $f_A \ll f_{A(t)}$ along a differentiable path $t \mapsto A(t) \in \PSD_n(\RR)$ with $A(0) = A$ and $A'(0) = H$, then by Theorem~4.11(2) of~\cite{BBL09} the polynomial $f_{A(t)}(z) + z_{n+1} f_A(z)$ is nonvanishing for all $(z, z_{n+1}) \in \HH^{n+1}$; equivalently, $-f_{A(t)}(z)/f_A(z) \notin \HH$ for all $z \in \HH^n$, which states precisely that $\im(f_{A(t)}(z)/f_A(z)) \ge 0$ for all $z \in \HH^n$ and $t > 0$. Dividing by $t > 0$ and letting $t \to 0^+$ motivates the \emph{infinitesimal proper-position tangent cone} at $A$:
+For $A \in \PSD_n(\RR)$ and $Z \in \HH^n_{\diag}$, we have $\im(Z^{-1} + A) = \im(Z^{-1}) = -\diag(\im(z_k)/|z_k|^2) \prec 0$, so $Z^{-1} + A$ is invertible and $f_A(z) = \det(Z)\det(Z^{-1}+A) \neq 0$. Define the \emph{single-step proper-position tangent cone} at $A$ inside $\Sym_n(\RR)$ by
+\begin{align*}
+\Tll(A) := \Big\{H \in \Sym_n(\RR) : {} & \exists\, \delta > 0 \text{ and a } C^1 \text{ curve } A(t) \in \PSD_n(\RR) \\
+&\text{with } A(0)=A,\, A'(0)=H,\, f_A \ll f_{A(t)} \;\forall\, t \in [0, \delta)\Big\}.
+\end{align*}
+For any $H \in \Tll(A)$, Theorem~4.11(2) of~\cite{BBL09} states that $f_{A(t)}(z) + z_{n+1} f_A(z)$ is nonvanishing on $\HH^{n+1}$, equivalently $-f_{A(t)}(z)/f_A(z) \notin \HH$ for all $z \in \HH^n$, i.e., $\im(f_{A(t)}(z)/f_A(z)) \ge 0$ for all $z \in \HH^n$ and $t \in (0, \delta)$. Dividing by $t > 0$ and letting $t \to 0^+$ using $\left.\frac{d}{dt}\right|_{t=0} \frac{f_{A(t)}(z)}{f_A(z)} = \Tr((Z^{-1} + A)^{-1} H)$ yields $\Tll(A) \subseteq \Kinf(A)$, where the \emph{first-order proper-position cone} is
 \begin{equation}\label{eq:Kinf}
 \Kinf(A) := \Big\{H \in \Sym_n(\RR) : \im\Tr\!\big((Z^{-1} + A)^{-1} H\big) \ge 0 \;\text{ for all } Z \in \HH^n_{\diag}\Big\}.
 \end{equation}
-Let $G(A) := ([n], E(A))$ be the undirected support graph of $A$, where $\{j, k\} \in E(A) \iff j \neq k$ and $A_{jk} \neq 0$.
+Let $G(A) := ([n], E(A))$ denote the undirected support graph of $A$, where $\{j, k\} \in E(A) \iff j \neq k$ and $A_{jk} \neq 0$.
 
-\begin{theorem}[Infinitesimal Loewner rigidity and connectedness dichotomy]\label{thm:infinitesimal}
+\begin{theorem}[Infinitesimal connectedness dichotomy and tangent-cone equality]\label{thm:infinitesimal}
 Let $n \ge 1$ and $A \in \PSD_n(\RR)$, and let $C_1, \dots, C_r$ be the vertex sets of the connected components of $G(A)$. Then
 \begin{equation}\label{eq:Kinf-decomp}
 \Kinf(A) = \Big\{H \in \Sym_n(\RR) : H[C_s, C_s] \succeq 0 \;\text{ for every } s \in \{1, \dots, r\}\Big\}.
 \end{equation}
-In particular, $\Kinf(A) = \PSD_n(\RR)$ if and only if $G(A)$ is connected (equivalently, $A$ is irreducible).
+In particular, $\Kinf(A) = \PSD_n(\RR)$ if and only if $G(A)$ is connected (equivalently, $A$ is irreducible), and in the connected case the actual single-step tangent cone satisfies the exact equality
+\begin{equation}\label{eq:tangent-sandwich}
+\conv\!\big(\Tll(A)\big) = \Kinf(A) = \PSD_n(\RR).
+\end{equation}
 \end{theorem}
 
-The heart of Theorem~\ref{thm:infinitesimal} is the following algebraic lemma on weighted graph Laplacians with arbitrary nonzero real edge weights.
+The key algebraic ingredient is a non-vanishing lemma for signed spanning-tree polynomials.
 
 \begin{lemma}[Non-vanishing of the signed Kirchhoff spanning-tree polynomial]\label{lem:kirchhoff}
 Let $G = ([m], E)$ be a connected graph on $m \ge 1$ vertices with nonzero real edge weights $b_{jk} = b_{kj} \in \RR \setminus \{0\}$ ($\{j, k\} \in E$). Then the homogeneous polynomial
@@ -494,65 +523,61 @@ P_G(w_1, \dots, w_m) := \sum_{T \in \mathcal{T}(G)} \prod_{\{j, k\} \in E(T)} (b
 \end{lemma}
 
 \begin{proof}
-We induct on $m \ge 1$. For $m = 1$, $P_G \equiv 1 \not\equiv 0$. For $m \ge 2$, choose any spanning tree $T_0$ of $G$ and let $v \in [m]$ be a leaf of $T_0$. Then $G' := G \setminus \{v\}$ is connected (since $T_0 \setminus \{v\}$ is a spanning tree of $G'$). Every spanning tree $T \in \mathcal{T}(G)$ has $\deg_T(v) \ge 1$, and the trees with $\deg_T(v) = 1$ are in bijection with pairs $(T', u)$ where $T' \in \mathcal{T}(G')$ and $\{v, u\} \in E$. Extracting the coefficient of $w_v^1$ in $P_G(w)$ therefore yields the exact factorization
+We induct on $m \ge 1$. For $m = 1$, $P_G \equiv 1 \not\equiv 0$. For $m \ge 2$, choose a spanning tree $T_0$ of $G$ and let $v \in [m]$ be a leaf of $T_0$, so $G' := G \setminus \{v\}$ is connected. Every spanning tree $T \in \mathcal{T}(G)$ has $\deg_T(v) \ge 1$, and those with $\deg_T(v) = 1$ correspond bijectively to pairs $(T', u)$ with $T' \in \mathcal{T}(G')$ and $\{v, u\} \in E$. Extracting the coefficient of $w_v^1$ in $P_G(w)$ therefore gives
 \[
 [w_v^1]\, P_G(w) = \left(\sum_{u : \{v, u\} \in E} b_{vu} w_u\right) \cdot P_{G'}\!\big((w_j)_{j \neq v}\big).
 \]
-Because $G$ is connected and $m \ge 2$, $v$ has at least one neighbor $u$ with $b_{vu} \neq 0$, so the first factor is a nonzero linear polynomial. By the induction hypothesis, $P_{G'} \not\equiv 0$. Since $\RR[(w_j)_{j \neq v}]$ is an integral domain, $[w_v^1]\, P_G(w) \not\equiv 0$, whence $P_G \not\equiv 0$.
+Since $G$ is connected and $m \ge 2$, $v$ has at least one neighbor $u$ with $b_{vu} \neq 0$, so the first factor is nonzero; by induction, $P_{G'} \not\equiv 0$. Because $\RR[(w_j)_{j \neq v}]$ is an integral domain, $[w_v^1]\, P_G(w) \not\equiv 0$, whence $P_G \not\equiv 0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:infinitesimal}]
-\emph{Sufficiency ($\supseteq$).}
-Let $Z \in \HH^n_{\diag}$, and write $Z^{-1} + A = (X + A) - i Y$ with $X = \re(Z^{-1})$ real diagonal and $Y = -\im(Z^{-1}) = \diag(\im(z_k)/|z_k|^2) \succ 0$. Setting $R := (Z^{-1} + A)^{-1}$, the identity $R - R^* = R(R^{-*} - R^{-1})R^* = 2i\, R Y R^*$ gives $\im(R) = R Y R^* \succeq 0$. Moreover, $Z^{-1} + A$ is block-diagonal across the connected components $C_1, \dots, C_r$ of $G(A)$, hence so is $\im(R) = \bigoplus_{s=1}^r R_s Y_s R_s^*$. Therefore, for any $H \in \Sym_n(\RR)$ with $H[C_s, C_s] \succeq 0$ for every $s$,
+\emph{Proof of~\eqref{eq:Kinf-decomp} ($\supseteq$).}
+Let $Z \in \HH^n_{\diag}$, and write $Z^{-1} + A = (X + A) - i Y$ with $X = \re(Z^{-1})$ real diagonal and $Y = -\im(Z^{-1}) \succ 0$. For $R := (Z^{-1} + A)^{-1}$, the identity $R - R^* = 2i\, R Y R^*$ gives $\im(R) = R Y R^* \succeq 0$. Since $Z^{-1} + A$ is block-diagonal across $C_1, \dots, C_r$, $\im(R) = \bigoplus_{s=1}^r R_s Y_s R_s^*$, so for any $H \in \Sym_n(\RR)$ with $H[C_s, C_s] \succeq 0$ for all $s$,
 \[
-\im\Tr(R H) = \Tr\big(\im(R) H\big) = \sum_{s=1}^r \Tr\!\big(R_s Y_s R_s^* H[C_s, C_s]\big) \ge 0,
+\im\Tr(R H) = \sum_{s=1}^r \Tr\!\big(R_s Y_s R_s^* H[C_s, C_s]\big) \ge 0,
 \]
-so $H \in \Kinf(A)$. (Notice that off-diagonal cross-blocks $H[C_s, C_{s'}]$ for $s \neq s'$ drop out identically, so whenever $r \ge 2$, any symmetric $H$ with zero diagonal blocks and a nonzero cross-block is indefinite yet lies in $\Kinf(A)$.)
+giving $H \in \Kinf(A)$. Whenever $r \ge 2$, any symmetric $H$ with zero diagonal blocks and a nonzero cross-block $H[C_1, C_2]$ is indefinite yet lies in $\Kinf(A)$.
 
-\emph{Necessity ($\subseteq$).}
-Let $H \in \Kinf(A)$ and fix any connected component $C_s$ of $G(A)$ of size $m = |C_s| \ge 1$. Write $B := A[C_s, C_s] \in \Sym_m(\RR)$ and $H_s := H[C_s, C_s] \in \Sym_m(\RR)$. We will show $w^T H_s w \ge 0$ on a dense subset of $\RR^m$, which implies $H_s \succeq 0$ by continuity.
+\emph{Proof of~\eqref{eq:Kinf-decomp} ($\subseteq$).}
+Let $H \in \Kinf(A)$ and fix a connected component $C_s$ of size $m = |C_s| \ge 1$. Write $B := A[C_s, C_s]$ and $H_s := H[C_s, C_s]$. Fix $z_j := i \in \HH$ for all $j \notin C_s$, so the contribution of all other components to $\im\Tr((Z^{-1}+A)^{-1} H)$ is a fixed constant $M_0 \in \RR$.
 
-For every index $j \notin C_s$, fix $z_j := i \in \HH$; the contribution of all components $C_r$ ($r \neq s$) to $\im\Tr((Z^{-1}+A)^{-1} H)$ is then a fixed finite constant $M_0 \in \RR$.
+If $m = 1$ (say $C_s = \{k\}$), set $z_k^{-1} = -B_{11} - i\delta$ ($\delta > 0$), so $z_k \in \HH$ and $\im\Tr((Z^{-1}+A)^{-1}H) = \delta^{-1} H_{kk} + M_0 \ge 0$ for all $\delta > 0$, forcing $H_{kk} \ge 0$.
 
-If $m = 1$, set $z_k^{-1} = -B_{11} - i\delta$ ($\delta > 0$) on the unique vertex $k \in C_s$; then $z_k = \frac{-B_{11} + i\delta}{B_{11}^2 + \delta^2} \in \HH$, and $\im\Tr((Z^{-1}+A)^{-1} H) = \delta^{-1} H_{kk} + M_0 \ge 0$ for all $\delta > 0$, forcing $H_{kk} \ge 0$.
-
-Now assume $m \ge 2$. For any $w \in (\RR \setminus \{0\})^m$, define the real diagonal matrix $X_w := \diag(x_1, \dots, x_m)$ by $x_j := -(B w)_j / w_j$, and set $K_w := B + X_w \in \Sym_m(\RR)$. By construction, $K_w w = 0$. Conjugating by the invertible diagonal matrix $D_w := \diag(w_1, \dots, w_m)$ gives the symmetric matrix $L(w) := D_w K_w D_w$ whose off-diagonal entries are $L(w)_{jk} = w_j w_k B_{jk}$ ($j \neq k$) and whose diagonal entries are
+Now assume $m \ge 2$. For any $w \in (\RR \setminus \{0\})^m$, define real diagonal $X_w := \diag(x_1, \dots, x_m)$ by $x_j := -(B w)_j / w_j$, and set $K_w := B + X_w \in \Sym_m(\RR)$, so $K_w w = 0$. Conjugating by $D_w := \diag(w_1, \dots, w_m)$ yields $L(w) := D_w K_w D_w$ with off-diagonal entries $L(w)_{jk} = w_j w_k B_{jk}$ ($j \neq k$) and diagonal entries $L(w)_{jj} = -\sum_{k \neq j} L(w)_{jk}$. Thus $-L(w)$ is the weighted graph Laplacian of the connected graph $G(B)$ with nonzero real weights $b_{jk} = B_{jk}$. By Kirchhoff's Matrix-Tree Theorem~\cite{Kirchhoff1847} (identities for $m = 2, 3$ formalized in Lean as \texttt{kirchhoff\us resolvent\us identity\us n2} and \texttt{kirchhoff\us resolvent\us identity\us n3}),
 \[
-L(w)_{jj} = w_j^2 B_{jj} - w_j \sum_{k=1}^m B_{jk} w_k = -\sum_{k \neq j} w_j w_k B_{jk} = -\sum_{k \neq j} L(w)_{jk}.
+\det\!\big(K_w[2..m, 2..m]\big) = \frac{(-1)^{m-1}}{\prod_{j=2}^m w_j^2}\, P_{G(B)}(w).
 \]
-Thus $-L(w)$ is the weighted graph Laplacian of the connected graph $G(B)$ with nonzero real edge weights $b_{jk} = B_{jk}$ ($\{j, k\} \in E(G(B))$). By Kirchhoff's Matrix-Tree Theorem~\cite{Kirchhoff1847} (cleared-denominator identities for $m = 2, 3$ formalized in Lean as \texttt{kirchhoff\us resolvent\us identity\us n2} and \texttt{kirchhoff\us resolvent\us identity\us n3}),
-\[
-\det\!\big(K_w[2..m, 2..m]\big) = \frac{(-1)^{m-1}}{\prod_{j=2}^m w_j^2} \det\!\big((-L(w))[2..m, 2..m]\big)
-= \frac{(-1)^{m-1}}{\prod_{j=2}^m w_j^2}\, P_{G(B)}(w).
-\]
-By Lemma~\ref{lem:kirchhoff}, the polynomial $P_{G(B)}$ is not identically zero. Consequently, the open set
-\[
-\Omega := \big\{w \in (\RR \setminus \{0\})^m : P_{G(B)}(w) \neq 0\big\}
-\]
-is dense in $\RR^m$, and for every $w \in \Omega$ we have $\rank(K_w) = m - 1$ and $\ker(K_w) = \operatorname{span}\{w\}$.
+By Lemma~\ref{lem:kirchhoff}, $P_{G(B)} \not\equiv 0$, so $\Omega := \{w \in (\RR \setminus \{0\})^m : P_{G(B)}(w) \neq 0\}$ is dense in $\RR^m$, and every $w \in \Omega$ satisfies $\rank(K_w) = m - 1$ and $\ker(K_w) = \operatorname{span}\{w\}$.
 
-Fix any $w \in \Omega$. For each $\delta > 0$, define $z_j \in \HH$ ($j \in C_s$) by $z_j^{-1} := x_j - i\delta$, so that $\im(z_j) = \delta/(x_j^2 + \delta^2) > 0$. Writing the spectral decomposition of the real symmetric matrix $K_w$ as $K_w = \sum_{r=1}^{m-1} \lambda_r u_r u_r^T$ on $w^\perp$ (with all $\lambda_r \in \RR \setminus \{0\}$), we obtain
+Fix $w \in \Omega$. For each $\delta > 0$, define $z_j \in \HH$ ($j \in C_s$) by $z_j^{-1} := x_j - i\delta$ ($\im(z_j) = \delta/(x_j^2 + \delta^2) > 0$). Writing the spectral decomposition of $K_w$ on $w^\perp$ as $K_w = \sum_{r=1}^{m-1} \lambda_r u_r u_r^T$ ($\lambda_r \in \RR \setminus \{0\}$), we obtain
 \[
 (Z_{C_s}^{-1} + B)^{-1} = (K_w - i\delta I_m)^{-1}
-= \frac{i}{\delta} \frac{w w^T}{\|w\|_2^2} + \sum_{r=1}^{m-1} \frac{1}{\lambda_r - i\delta} u_r u_r^T.
+= \frac{i}{\delta} \frac{w w^T}{\|w\|_2^2} + \sum_{r=1}^{m-1} \frac{1}{\lambda_r - i\delta} u_r u_r^T,
 \]
-Hence
+and therefore
 \[
 0 \le \delta\,\im\Tr\!\big((Z^{-1} + A)^{-1} H\big)
 = \frac{w^T H_s w}{\|w\|_2^2} + \delta^2 \sum_{r=1}^{m-1} \frac{u_r^T H_s u_r}{\lambda_r^2 + \delta^2} + \delta M_0.
 \]
-Letting $\delta \to 0^+$ yields $w^T H_s w \ge 0$ for every $w \in \Omega$. Since $\Omega$ is dense in $\RR^m$, $H_s \succeq 0$.
+Letting $\delta \to 0^+$ yields $w^T H_s w \ge 0$ for all $w \in \Omega$, whence $H_s \succeq 0$ by density.
+
+\emph{Proof of~\eqref{eq:tangent-sandwich}.}
+For every vector $w \in \RR^n$, the linear path $A(t) = A + t w w^T$ satisfies $f_A \ll f_{A(t)}$ for all $t \ge 0$ by Lemma~\ref{lem:rank1}, so $w w^T \in \Tll(A)$. Because $\Kinf(A)$ is a convex cone containing $\Tll(A)$, when $G(A)$ is connected we obtain the chain
+\[
+\PSD_n(\RR) = \conv\!\big(\{w w^T : w \in \RR^n\}\big) \subseteq \conv\!\big(\Tll(A)\big) \subseteq \Kinf(A) = \PSD_n(\RR),
+\]
+establishing~\eqref{eq:tangent-sandwich}.
 \end{proof}
 
-\begin{remark}[Complex Hermitian tangent directions at real $A$]\label{rem:complex-inf}
-If $A \in \PSD_n(\RR)$ and we allow complex Hermitian directions $H = H_R + i H_I \in \Herm_n(\CC)$ with $H_R \in \Sym_n(\RR)$ and $H_I \in \Skew_n(\RR)$, then $(Z^{-1} + A)^{-1}$ is complex symmetric for all $Z \in \HH^n_{\diag}$, so $\Tr((Z^{-1}+A)^{-1} H_I) \equiv 0$. Consequently, the complex tangent cone at real $A$ is $\Kinf^{\CC}(A) = \Kinf(A) + i\,\Skew_n(\RR)$, reflecting the first-order diagonal unitary gauge directions $i[D, A] \in i\,\Skew_n(\RR)$.
+\begin{remark}[Second-order obstruction at disconnected $A$ and complex directions]\label{rem:complex-inf}
+When $G(A)$ is disconnected, $\Kinf(A)$ is strictly larger than $\conv(\Tll(A))$ due to second-order terms: for $A = I_2$ and $H = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, we have $H \in \Kinf(I_2)$ because $\Tr((Z^{-1}+I_2)^{-1} H) \equiv 0$, yet $f_{I_2 + t H}(z_1, z_2) = 1 + z_1 + z_2 + (1 - t^2) z_1 z_2$ violates Theorem~\ref{thm:n2}(a) for every $t \neq 0$, so $H \notin \Tll(I_2)$. In addition, if $A \in \PSD_n(\RR)$ and complex Hermitian directions $H = H_R + i H_I \in \Herm_n(\CC)$ ($H_R \in \Sym_n(\RR)$, $H_I \in \Skew_n(\RR)$) are permitted, then $(Z^{-1} + A)^{-1}$ is complex symmetric for all $Z \in \HH^n_{\diag}$, so $\Tr((Z^{-1}+A)^{-1} H_I) \equiv 0$ and the complex first-order cone at real $A$ is $\Kinf^{\CC}(A) = \Kinf(A) + i\,\Skew_n(\RR)$, reflecting the first-order diagonal unitary gauge directions $i[D, A]$.
 \end{remark}
 
-\section{The Remaining Open Case at \texorpdfstring{$n = 3$}{n = 3}}\label{sec:open-n3}
+\section{The Remaining Open Case at \texorpdfstring{$n = 3$}{n = 3} Modulo \texorpdfstring{$\Ggrp_3$}{G\_3}}\label{sec:open-n3}
 
-Theorem~\ref{thm:n2} proves that the converse modulo $\Ggrp_n$ holds for $n \le 2$, while Theorem~\ref{thm:tunnel} refutes it for every $n \ge 4$. At $n = 3$, Theorem~\ref{thm:fibers}(a) shows that principal-minor fibers never split ($\mathcal{F}(A) = \Ggrp_3 \cdot A$ for all $A \in \PSD_3(\CC)$), blocking the length-$2$ determinantal fiber-tunneling mechanism of Theorem~\ref{thm:tunnel}. In fact, the $n = 3$ problem reduces precisely to single-step proper position and $4$-variable determinantal representability.
+Theorem~\ref{thm:n2} settles the complex modulo-$\Ggrp_n$ converse affirmatively for $n \le 2$, while Theorem~\ref{thm:tunnel} refutes it for all $n \ge 4$. At $n = 3$, Theorem~\ref{thm:n3-real-complex} shows that the real modulo-$\Sgrp_3$ converse fails in a single step on $(A_3, B_3)$, while complex conjugation by $U_+ \in \Udiag_3$ restores the Loewner order. Meanwhile, Theorem~\ref{thm:fibers}(a) shows that principal-minor fibers never split at $n = 3$, blocking the length-$2$ determinantal fiber-tunneling mechanism of Theorem~\ref{thm:tunnel}. The next proposition reduces the remaining complex modulo-$\Ggrp_3$ question to single-step proper position and $4$-variable determinantal representability (cf.\ Br\"and\'en~\cite{Branden11}).
 
-\begin{proposition}[Reduction of the $n = 3$ problem]\label{prop:n3-reduction}
+\begin{proposition}[Reduction of the $n = 3$ complex problem]\label{prop:n3-reduction}
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
 \item Every multiaffine real stable polynomial $g \in \RR_{\ge 0}[z_0, z_1, z_2]$ with $g(0) > 0$ admits a determinantal representation $g(z) = g(0) f_M(z)$ for some $M \in \PSD_3(\CC)$ (unique up to $\Ggrp_3$).
 \item If $A, B \in \PSD_3(\CC)$ satisfy $f_A \ll f_B$ and the $4$-variable real stable polynomial
@@ -565,34 +590,34 @@ is determinantal ($P(z) = \det(I + \widehat{M} Z_4)$ for some $\widehat{M} \in \
 \end{proposition}
 
 \begin{proof}
-(a) Rescaling by $g(0)^{-1} > 0$, assume $g(z) = 1 + \sum_j c_j z_j + \sum_{j<k} c_{jk} z_j z_k + c_{012} z_0 z_1 z_2$ with all coefficients nonnegative. Set $r_{jk} := c_j c_k - c_{jk}$ ($0 \le j < k \le 2$) and $S := c_{012} - c_0 c_1 c_2 + c_0 r_{12} + c_1 r_{02} + c_2 r_{01}$. By Br\"and\'en's Rayleigh characterization~\cite[Theorem~5.6]{Branden07}, the Rayleigh difference $\Delta_{01}(g)(x_2) = (c_{02} c_{12} - c_2 c_{012}) x_2^2 + (2 c_2 r_{01} - S) x_2 + r_{01}$ is nonnegative for all $x_2 \in \RR$. Evaluating at $x_2 = 0$ gives $r_{01} \ge 0$ (and symmetrically $r_{02}, r_{12} \ge 0$). If $r_{01} = 0$, nonnegativity forces $S = 0$; if $r_{01} > 0$, nonnegativity forces the discriminant $(2 c_2 r_{01} - S)^2 - 4 r_{01}(c_2^2 r_{01} - c_2 S + r_{02} r_{12}) = S^2 - 4 r_{01} r_{02} r_{12} \le 0$. In either case $|S| \le 2\sqrt{r_{01} r_{02} r_{12}}$. Defining $M \in \Herm_3(\CC)$ by $M_{jj} = c_j$, $M_{01} = \sqrt{r_{01}}$, $M_{02} = \sqrt{r_{02}}$, and $M_{12} = \sqrt{r_{12}}\,e^{i\phi}$ with $2\sqrt{r_{01} r_{02} r_{12}} \cos\phi = S$ (when $r_{01} r_{02} r_{12} > 0$, else $\phi = 0$), every $1 \times 1$, $2 \times 2$, and $3 \times 3$ principal minor of $M$ matches the nonnegative coefficients of $g$, so $M \in \PSD_3(\CC)$ and $g = f_M$.
+(a) Rescaling by $g(0)^{-1} > 0$, assume $g(z) = 1 + \sum_j c_j z_j + \sum_{j<k} c_{jk} z_j z_k + c_{012} z_0 z_1 z_2$ with nonnegative coefficients. Set $r_{jk} := c_j c_k - c_{jk}$ ($0 \le j < k \le 2$) and $S := c_{012} - c_0 c_1 c_2 + c_0 r_{12} + c_1 r_{02} + c_2 r_{01}$. By~\cite[Theorem~5.6]{Branden07}, $\Delta_{01}(g)(x_2) = (c_{02} c_{12} - c_2 c_{012}) x_2^2 + (2 c_2 r_{01} - S) x_2 + r_{01} \ge 0$ for all $x_2 \in \RR$. Setting $x_2 = 0$ gives $r_{01} \ge 0$ (and symmetrically $r_{02}, r_{12} \ge 0$). If $r_{01} = 0$, nonnegativity forces $S = 0$; if $r_{01} > 0$, the discriminant satisfies $(2 c_2 r_{01} - S)^2 - 4 r_{01}(c_2^2 r_{01} - c_2 S + r_{02} r_{12}) = S^2 - 4 r_{01} r_{02} r_{12} \le 0$. In either case $|S| \le 2\sqrt{r_{01} r_{02} r_{12}}$. Defining $M \in \Herm_3(\CC)$ by $M_{jj} = c_j$, $M_{01} = \sqrt{r_{01}}$, $M_{02} = \sqrt{r_{02}}$, and $M_{12} = \sqrt{r_{12}}\,e^{i\phi}$ with $2\sqrt{r_{01} r_{02} r_{12}} \cos\phi = S$ (when $r_{01} r_{02} r_{12} > 0$, else $\phi = 0$), every principal minor of $M$ matches the corresponding nonnegative coefficient of $g$, so $M \in \PSD_3(\CC)$ and $g = f_M$.
 
-(b) Write $\widehat{M} = \begin{pmatrix} B' & w \\ w^* & d \end{pmatrix} \in \PSD_4(\CC)$. Equating $z_3 = 0$ gives $f_{B'} = f_B$, so $B' = g_B \cdot B$ for some $g_B \in \Ggrp_3$ by Theorem~\ref{thm:fibers}(a). Equating the coefficient of $z_3$ at $z_0 = z_1 = z_2 = 0$ gives $d = f_A(0) = 1$, and by Schur complement $[z_3]\det(I + \widehat{M} Z_4) = \det(I + (B' - w w^*) Z_3) = f_A$. Hence $B' - w w^* = g_A \cdot A$ for some $g_A \in \Ggrp_3$ by Theorem~\ref{thm:fibers}(a). Applying $g_B^{-1} \in \Ggrp_3$ (which preserves $\PSD_3(\CC)$ and rank) yields $B - (g_B^{-1} g_A) \cdot A = g_B^{-1} \cdot (w w^*) \succeq 0$ of rank at most $1$.
+(b) Write $\widehat{M} = \begin{pmatrix} B' & w \\ w^* & d \end{pmatrix} \in \PSD_4(\CC)$. Setting $z_3 = 0$ gives $f_{B'} = f_B$, so $B' = g_B \cdot B$ ($g_B \in \Ggrp_3$) by Theorem~\ref{thm:fibers}(a). Equating the coefficient of $z_3$ at $z_0 = z_1 = z_2 = 0$ gives $d = f_A(0) = 1$, and by Schur complement $[z_3]\det(I + \widehat{M} Z_4) = \det(I + (B' - w w^*) Z_3) = f_A$. Hence $B' - w w^* = g_A \cdot A$ ($g_A \in \Ggrp_3$) by Theorem~\ref{thm:fibers}(a). Applying $g_B^{-1} \in \Ggrp_3$ yields $B - (g_B^{-1} g_A) \cdot A = g_B^{-1} \cdot (w w^*) \succeq 0$ of rank at most $1$.
 
-(c) In any chain $\tilde{f}_A = g_0 \ll g_1 \ll \dots \ll g_\ell = \tilde{f}_B$ in $\SR_3$, Lemma~\ref{lem:deg-const}(b) gives $g_k(0) > 0$ for all $k$, so part~(a) represents every $g_k$ as $g_k(0) f_{M_k}$ ($M_k \in \PSD_3(\CC)$). If single-step proper position implies $h_k \cdot M_k \le M_{k+1}$ ($h_k \in \Ggrp_3$), then $(h_{\ell-1} \cdots h_0) \cdot M_0 \le M_\ell$ because $\Ggrp_3$ acts by Loewner automorphisms. For the topological closure $\unlhd$, if $\mu_j \to \mu_A$ and $\nu_j \to \mu_B$ in $\SR_3$ with $\mu_j \unlhd' \nu_j$, then for all large $j$ we obtain $A^{(j)}, B^{(j)} \in \PSD_3(\CC)$ with $h_j \cdot A^{(j)} \le B^{(j)}$ ($h_j \in \Ggrp_3$) and uniformly bounded traces $\Tr(A^{(j)}) \to \Tr(A)$, $\Tr(B^{(j)}) \to \Tr(B)$. Passing to a convergent subsequence $A^{(j_m)} \to A_\infty$, $B^{(j_m)} \to B_\infty$, $h_{j_m} \to h \in \Ggrp_3$ (by compactness of $\Ggrp_3$ and bounded sets in $\PSD_3(\CC)$), continuity of $M \mapsto f_M$ gives $A_\infty \in \mathcal{F}(A) = \Ggrp_3 \cdot A$ and $B_\infty \in \mathcal{F}(B) = \Ggrp_3 \cdot B$ by Theorem~\ref{thm:fibers}(a), and closedness of $\PSD_3(\CC)$ yields $h \cdot A_\infty \le B_\infty$, hence $g \cdot A \le B$ for some $g \in \Ggrp_3$.
+(c) In any chain $\tilde{f}_A = g_0 \ll g_1 \ll \dots \ll g_\ell = \tilde{f}_B$ in $\SR_3$, Lemma~\ref{lem:deg-const}(b) gives $g_k(0) > 0$, so part~(a) represents $g_k = g_k(0) f_{M_k}$ ($M_k \in \PSD_3(\CC)$). If single-step proper position implies $h_k \cdot M_k \le M_{k+1}$ ($h_k \in \Ggrp_3$), then $(h_{\ell-1} \cdots h_0) \cdot M_0 \le M_\ell$ because $\Ggrp_3$ acts by Loewner automorphisms. For the topological closure $\unlhd$, if $\mu_j \to \mu_A$ and $\nu_j \to \mu_B$ in $\SR_3$ with $\mu_j \unlhd' \nu_j$, then for large $j$ we obtain $A^{(j)}, B^{(j)} \in \PSD_3(\CC)$ with $h_j \cdot A^{(j)} \le B^{(j)}$ ($h_j \in \Ggrp_3$) and uniformly bounded traces $\Tr(A^{(j)}) \to \Tr(A)$, $\Tr(B^{(j)}) \to \Tr(B)$. Passing to a convergent subsequence $A^{(j_m)} \to A_\infty$, $B^{(j_m)} \to B_\infty$, $h_{j_m} \to h \in \Ggrp_3$ (by compactness of $\Ggrp_3$ and bounded subsets of $\PSD_3(\CC)$), continuity of $M \mapsto f_M$ gives $A_\infty \in \mathcal{F}(A) = \Ggrp_3 \cdot A$ and $B_\infty \in \mathcal{F}(B) = \Ggrp_3 \cdot B$ by Theorem~\ref{thm:fibers}(a), and closedness of $\PSD_3(\CC)$ yields $h \cdot A_\infty \le B_\infty$, hence $g \cdot A \le B$ for some $g \in \Ggrp_3$.
 \end{proof}
 
-By Proposition~\ref{prop:n3-reduction}, any counterexample modulo $\Ggrp_3$ at $n = 3$ must arise from a \emph{non-determinantal} $4$-variable multiaffine real stable polynomial $P(z_0, z_1, z_2, z_3) = f_B + z_3 f_A$. We leave the $n = 3$ case as an open problem:
+By Proposition~\ref{prop:n3-reduction}, any counterexample modulo $\Ggrp_3$ at $n = 3$ must arise from a \emph{non-determinantal} $4$-variable multiaffine real stable polynomial $P(z_0, z_1, z_2, z_3) = f_B + z_3 f_A$.
 
 \begin{problem}\label{prob:n3}
-Does $f_A \ll f_B$ for $A, B \in \PSD_3(\CC)$ always imply the existence of $U \in \Udiag_3$ such that either $U A U^* \le B$ or $U A^T U^* \le B$? (By Proposition~\ref{prop:n3-reduction}(c), an affirmative answer for single-step proper position $\ll$ across all $A, B \in \PSD_3(\CC)$ is equivalent to an affirmative answer for the full proper-position order $\tilde{f}_A \unlhd \tilde{f}_B$.)
+Does $f_A \ll f_B$ for $A, B \in \PSD_3(\CC)$ always imply the existence of $U \in \Udiag_3$ such that either $U A U^* \le B$ or $U A^T U^* \le B$? (By Proposition~\ref{prop:n3-reduction}(c), an affirmative answer for single-step proper position $\ll$ across all $A, B \in \PSD_3(\CC)$ is equivalent to an affirmative answer for $\tilde{f}_A \unlhd \tilde{f}_B$.)
 \end{problem}
 
 \section{Verification Architecture and Lean~4 Scope}\label{sec:verify}
 
-All computational and formal artifacts are publicly available in the companion MIT-licensed repository \url{https://github.com/lluiseriksson/bbl-loewner-determinantal-order} and pass automated continuous integration across four independent verification layers:
+All computational and formal artifacts are archived in the companion MIT-licensed repository \url{https://github.com/lluiseriksson/bbl-loewner-determinantal-order} across four verification layers:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
-\item \textbf{Exact $\QQ/\ZZ[i]$ verification (\texttt{verify/verify\us zero\us float.py}):} Audited by an AST check to contain $(0, 0, 0)$ floating-point literals, floating-point casts, and floating-point library imports. Verifies all identities and certificates for Theorems~\ref{thm:n2} through~\ref{thm:infinitesimal} and Corollary~\ref{cor:contractions} in exact rational and Gaussian-integer arithmetic and emits \texttt{verify/exact\us manifest.json}.
-\item \textbf{50-digit high-precision verification (\texttt{verify/hp\us check.py}):} Independently verifies eigenvalues, contraction spectra, and dense unitary-torus sweeps over $\Udiag_4$ at $50$-digit precision (\texttt{mpmath}).
-\item \textbf{Adversarial test suite (\texttt{tests/test\us adversarial.py}):} Runs under \texttt{pytest -W error}, including negative controls exhibiting explicit $\HH^3$ zeros when violating either bound of~\eqref{eq:n2-band}, breaking $C_4$-$\widetilde{C}_4$ minor equality by perturbing off the rank-$1$ block, and constructing indefinite $H \in \Kinf(A)$ for disconnected $G(A)$ versus explicit $\HH^4_{\diag}$ refutations for connected $G(A)$.
-\item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization:} Built cleanly under \texttt{-DwarningAsError=true} from \texttt{lean/BBLLoewner.lean} and \texttt{lean/AuditAxioms.lean}, with zero external dependencies and zero \texttt{sorry}, \texttt{admit}, or \texttt{native\us decide}; every audited declaration uses only standard Lean axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.
+\item \textbf{Exact arithmetic verification (\texttt{verify/verify\us zero\us float.py}):} Audited by an AST check to contain $(0, 0, 0)$ floating-point literals, floating-point casts, and floating-point library imports. Verifies all exact identities and certificates for Theorems~\ref{thm:n2} through~\ref{thm:infinitesimal} and Corollary~\ref{cor:contractions} over $\QQ$, $\ZZ[i]$, and $\QQ(\omega)$, emitting \texttt{verify/exact\us manifest.json}.
+\item \textbf{50-digit numerical verification (\texttt{verify/hp\us check.py}):} Independently checks spectra, contraction kernels, and unitary-torus sweeps at $50$-digit precision (\texttt{mpmath}).
+\item \textbf{Adversarial test suite (\texttt{tests/test\us adversarial.py}):} Runs under \texttt{pytest -W error}, including negative controls for Theorems~\ref{thm:n2} through~\ref{thm:infinitesimal} and constant-parity checks against this manuscript.
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization:} Built cleanly under \texttt{-DwarningAsError=true} from \texttt{lean/BBLLoewner.lean} and \texttt{lean/AuditAxioms.lean}, with zero external dependencies and zero \texttt{sorry}, \texttt{admit}, or \texttt{native\us decide}; all $15$ audited declarations depend only on standard Lean axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.
 \end{enumerate}
 
-Table~\ref{tab:lean-scope} maps each paper result precisely to the algebraic and combinatorial cores verified in Lean~4.36.0, keeping transparent what is machine-checked in Lean versus proved analytically in the text (such as complex-analytic stability, Weyl/Cauchy eigenvalue interlacing, and topological closure).
+Table~\ref{tab:lean-scope} maps each paper result precisely to the algebraic and combinatorial cores verified in Lean~4.36.0, distinguishing machine-checked algebraic certificates from analytic arguments proved in the text (such as complex-analytic stability, Weyl/Cauchy interlacing, and topological closure).
 
 \begin{table}[t]
 \centering
-\caption{Exact correspondence between paper results and pure-\texttt{Init} Lean~4.36.0 declarations (all audited with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\caption{Exact correspondence between paper results and pure-\texttt{Init} Lean~4.36.0 declarations ($15$ audited declarations, all with standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
 \label{tab:lean-scope}
 \footnotesize
 \begin{tabular}{@{}p{2.45cm}>{\raggedright\arraybackslash}p{5.7cm}>{\raggedright\arraybackslash}p{6.45cm}@{}}
@@ -601,10 +626,11 @@ Paper result & Lean~4 declaration (\texttt{BBLLoewner.*}) & Verified mathematica
 \midrule
 Theorem~\ref{thm:n2}(a) & \texttt{\scriptsize n2\us wronskian\us discriminant\us factorization}, \texttt{\scriptsize n2\us delta12\us discriminant\us factorization} & Exact $\ZZ$-polynomial factorizations of $\operatorname{Disc}(W_1)$ and $\operatorname{Disc}(\Delta_{12})$ in~\eqref{eq:disc-w1}. \\
 Theorem~\ref{thm:n2}(b) & \texttt{\scriptsize n2\us lower\us bound\us implies\us loewner\us psd} & Single-step lower bound implies $B^+ - A^+ \succeq 0$. \\
+Theorem~\ref{thm:n3-real-complex} & \texttt{\scriptsize n3\us real\us vs\us complex\us split\us certificate} & Exact $\ZZ[\omega]$ identity $B_3 - U_+ A_3 U_+^* = v_+ v_+^*$ and exhaustive $8$-sign $2\times 2$ minor obstruction $-3$. \\
 Theorem~\ref{thm:fibers}(b) & \texttt{\scriptsize c4\us all\us principal\us minors\us equal}, \texttt{\scriptsize c4\us sylvester\us positive\us definite} & All $15$ nonempty principal minors of $C_4, \widetilde{C}_4$ equal $(4,15,52,161) > 0$. \\
 Theorem~\ref{thm:fibers}(b) & \texttt{\scriptsize bargmann\us diag\us unitary\us invariant}, \texttt{\scriptsize c4\us bargmann\us invariants\us distinct} & Diagonal-unitary invariance of $\Delta_{ijk}$ and $(+i,+i,+i,+i)$ vs.\ $(+i,+i,-i,-i)$ separation. \\
 Theorem~\ref{thm:fibers}(c) & \texttt{\scriptsize bowtie\us c5\us all\us principal\us minors\us equal} & All $31$ nonempty principal minors of $C_5, \widetilde{C}_5$ equal; leading minors $(4,15,52,193,660)$; Bargmann split. \\
-Theorem~\ref{thm:tunnel}(i,ii) & \texttt{\scriptsize a4\us b4\us sylvester\us and\us blocks}, \texttt{\scriptsize a4\us b4\us eight\us sign\us fiber\us rigidity} & Exact Sylvester PD minors and nonsingular $2\times 2$ blocks of $150 A_4, 150 B_4$; exhaustive $8$-sign fiber rigidity. \\
+Theorem~\ref{thm:tunnel}(i,ii) & \texttt{\scriptsize a4\us b4\us sylvester\us and\us blocks}, \texttt{\scriptsize a4\us b4\us eight\us sign\us fiber\us rigidity}, \texttt{\scriptsize all\us n\us ge\us 4\us symbolic\us fiber\us rigidity} & Sylvester PD minors and nonsingular $2\times 2$ blocks of $150 A_4, 150 B_4$; $8$-sign fiber rigidity for $A_4, B_4$ and symbolically for all $n \ge 4$. \\
 Theorem~\ref{thm:tunnel}(iv) & \texttt{\scriptsize uniform\us spectral\us obstruction\us rational\us core} & Cleared-denominator verification of all $5$ rational bounds $\le -41/75$ for every integer $n \ge 4$. \\
 Theorem~\ref{thm:infinitesimal} & \texttt{\scriptsize kirchhoff\us resolvent\us identity\us n2}, \texttt{\scriptsize kirchhoff\us resolvent\us identity\us n3} & Exact cleared-denominator Kirchhoff Matrix-Tree resolvent identities for $n = 2, 3$. \\
 \bottomrule
@@ -635,7 +661,7 @@ C_5 := \begin{pmatrix}
 \]
 Both matrices have leading principal minors $(4, 15, 52, 193, 660)$ and eigenvalues $\{3, 4, 5, 4 \pm \sqrt{5}\}$ ($\lambda_{\min} = 4 - \sqrt{5} \approx 1.7639320225$).
 
-\subsection{Exact parameters and \texorpdfstring{$8$}{8}-sign rigidity certificates for \texorpdfstring{$A_4$}{A4} and \texorpdfstring{$B_4$}{B4} (Theorem~\ref{thm:tunnel})}
+\subsection{Exact parameters and \texorpdfstring{$8$}{8}-sign rigidity certificates for \texorpdfstring{$A_n$}{An} and \texorpdfstring{$B_n$}{Bn} (Theorem~\ref{thm:tunnel})}
 
 With $v_4 = (1, 2, 1, 3)^T$ and $\epsilon_4 = 1/150$, the scaled Gaussian-integer matrices $150 A_4$ and $150 B_4$ are
 \begin{align*}
@@ -669,21 +695,21 @@ Exact Sylvester leading principal minors and normalization constants:
 
 \begin{table}[ht]
 \centering
-\caption{Exhaustive $8$-sign fiber rigidity discrepancies $\Delta m_{\{1,2,3\}}$ and $\Delta \det$ for $A_4$ and $B_4$ under independent conjugation of off-diagonal entries $(1,2), (1,3), (2,3)$ (row $0$ gauged positive real).}
+\caption{Exhaustive $8$-sign fiber rigidity discrepancies $\Delta m_{\{1,2,3\}}$ (for all $n \ge 4$ in terms of $\epsilon_n$, and specialized to $\epsilon_4 = 1/150$) and $\Delta \det$ at $n = 4$.}
 \label{tab:8sign}
-\small
-\begin{tabular}{@{}ccccc@{}}
+\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
 \toprule
-$(\sigma_{12}, \sigma_{13}, \sigma_{23})$ & $\Delta m_{\{1,2,3\}}(A_4)$ & $\Delta \det(A_4)$ & $\Delta m_{\{1,2,3\}}(B_4)$ & $\Delta \det(B_4)$ \\
+$(\sigma_{12}, \sigma_{13}, \sigma_{23})$ & $\Delta m_{\{1,2,3\}}(A_n)$ & at $n=4$ & $\Delta \det(A_4)$ & $\Delta m_{\{1,2,3\}}(B_n)$ & at $n=4$ & $\Delta \det(B_4)$ \\
 \midrule
-$(+1, +1, +1)$ & $0$ & $0$ & $0$ & $0$ \\
-$(+1, +1, -1)$ & $-8/75$ & $-28/75$ & $-8/75$ & $-28/75$ \\
-$(+1, -1, +1)$ & $2/15$ & $626/75$ & $-2/75$ & $-2/25$ \\
-$(+1, -1, -1)$ & $-2/25$ & $-22/75$ & $-6/25$ & $182/25$ \\
-$(-1, +1, +1)$ & $-2/25$ & $-22/75$ & $-6/25$ & $182/25$ \\
-$(-1, +1, -1)$ & $2/15$ & $626/75$ & $-2/75$ & $-2/25$ \\
-$(-1, -1, +1)$ & $-8/75$ & $-28/75$ & $-8/75$ & $-28/75$ \\
-$(-1, -1, -1)$ & $0$ & $0$ & $0$ & $0$ \\
+$(+1, +1, +1)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$(+1, +1, -1)$ & $-16\epsilon_n$ & $-8/75$ & $-28/75$ & $-16\epsilon_n$ & $-8/75$ & $-28/75$ \\
+$(+1, -1, +1)$ & $+20\epsilon_n$ & $2/15$ & $626/75$ & $-4\epsilon_n$ & $-2/75$ & $-2/25$ \\
+$(+1, -1, -1)$ & $-12\epsilon_n$ & $-2/25$ & $-22/75$ & $-36\epsilon_n$ & $-6/25$ & $182/25$ \\
+$(-1, +1, +1)$ & $-12\epsilon_n$ & $-2/25$ & $-22/75$ & $-36\epsilon_n$ & $-6/25$ & $182/25$ \\
+$(-1, +1, -1)$ & $+20\epsilon_n$ & $2/15$ & $626/75$ & $-4\epsilon_n$ & $-2/75$ & $-2/25$ \\
+$(-1, -1, +1)$ & $-16\epsilon_n$ & $-8/75$ & $-28/75$ & $-16\epsilon_n$ & $-8/75$ & $-28/75$ \\
+$(-1, -1, -1)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -707,7 +733,7 @@ $B_n - U A_n^T U^*$, $\{1, 2\}$ & $|1 - u_0 \bar{u}_1|, |1 - u_0 \bar{u}_2| < 2/
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
 
 \bibitem{Bargmann64}
 V.~Bargmann, \emph{Note on Wigner's theorem on symmetry operations}, J.\ Math.\ Phys.\ \textbf{5} (1964), 862-868.
@@ -720,6 +746,9 @@ J.~Borcea, P.~Br\"and\'en, and T.~M.\ Liggett, \emph{Negative dependence and the
 
 \bibitem{Branden07}
 P.~Br\"and\'en, \emph{Polynomials with the half-plane property and matroid theory}, Adv.\ Math.\ \textbf{216} (2007), no.~1, 302-320.
+
+\bibitem{Branden11}
+P.~Br\"and\'en, \emph{Obstructions to determinantal representability}, Adv.\ Math.\ \textbf{226} (2011), no.~2, 1202-1212.
 
 \bibitem{ES80}
 G.~M.\ Engel and H.~Schneider, \emph{Matrices diagonally similar to a symmetric matrix}, Linear Algebra Appl.\ \textbf{29} (1980), 131-138.
@@ -738,6 +767,9 @@ R.~Lyons, \emph{Determinantal probability measures}, Publ.\ Math.\ Inst.\ Hautes
 
 \bibitem{RKT15}
 J.~Rising, A.~Kulesza, and B.~Taskar, \emph{An efficient algorithm for the symmetric principal minor assignment problem}, Linear Algebra Appl.\ \textbf{473} (2015), 126-144.
+
+\bibitem{Wagner11}
+D.~G.\ Wagner, \emph{Multivariate stable polynomials: theory and applications}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{48} (2011), no.~1, 53-84.
 
 \end{thebibliography}
 

@@ -61,8 +61,8 @@ jobs:
           allowed = {"propext", "Quot.sound"}
           txt = pathlib.Path("../audit_output.txt").read_text(encoding="utf-8")
           lines = [l for l in txt.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
-          if len(lines) < 12:
-              print("Expected at least 12 audited declarations, got", len(lines))
+          if len(lines) < 15:
+              print("Expected at least 15 audited declarations, got", len(lines))
               sys.exit(1)
           for l in lines:
               m = re.search(r"depends on axioms: \[(.*)\]", l)

@@ -315,6 +315,37 @@ def verify_theorem3_tunneling():
     pKC4t = sp.expand((sp.eye(4) - KC4t + KC4t * Z4).det())
     assert sp.expand(pKC4 - pKC4t) == 0
 
+    # Symbolic all-n>=4 fiber rigidity on {1,2,3}: exact linear formulas in eps
+    eps_sym = sp.Symbol("eps")
+    C4_123 = C4.extract([1, 2, 3], [1, 2, 3])
+    C4t_123 = C4t.extract([1, 2, 3], [1, 2, 3])
+    v123 = sp.Matrix([2, 1, 3])
+    An_123 = C4_123 - eps_sym * (v123 * v123.T)
+    Bn_123 = C4t_123 + eps_sym * (v123 * v123.T)
+    base_An = sp.expand(gaussian_det(An_123))
+    base_Bn = sp.expand(gaussian_det(Bn_123))
+    expected_A_coeffs = {
+        (1, 1, 1): 0, (1, 1, -1): -16, (1, -1, 1): 20, (1, -1, -1): -12,
+        (-1, 1, 1): -12, (-1, 1, -1): 20, (-1, -1, 1): -16, (-1, -1, -1): 0,
+    }
+    expected_B_coeffs = {
+        (1, 1, 1): 0, (1, 1, -1): -16, (1, -1, 1): -4, (1, -1, -1): -36,
+        (-1, 1, 1): -36, (-1, 1, -1): -4, (-1, -1, 1): -16, (-1, -1, -1): 0,
+    }
+    for (s12, s13, s23), coeff_A in expected_A_coeffs.items():
+        NA = An_123.copy()
+        NB = Bn_123.copy()
+        for (idx_i, idx_j, sg) in [(0, 1, s12), (0, 2, s13), (1, 2, s23)]:
+            if sg == -1:
+                NA[idx_i, idx_j] = NA[idx_i, idx_j].subs(sp.I, -sp.I)
+                NA[idx_j, idx_i] = NA[idx_j, idx_i].subs(sp.I, -sp.I)
+                NB[idx_i, idx_j] = NB[idx_i, idx_j].subs(sp.I, -sp.I)
+                NB[idx_j, idx_i] = NB[idx_j, idx_i].subs(sp.I, -sp.I)
+        dA = sp.expand(gaussian_det(NA) - base_An)
+        dB = sp.expand(gaussian_det(NB) - base_Bn)
+        assert sp.expand(dA - coeff_A * eps_sym) == 0
+        assert sp.expand(dB - expected_B_coeffs[(s12, s13, s23)] * eps_sym) == 0
+
     return {
         "a4_leading_minors": [str(x) for x in lpm_a4],
         "b4_leading_minors": [str(x) for x in lpm_b4],
@@ -323,6 +354,7 @@ def verify_theorem3_tunneling():
         "a4_block_dets": a4_block_dets,
         "b4_block_dets": b4_block_dets,
         "rigidity": rigidity,
+        "all_n_ge_4_symbolic_rigidity_verified": True,
         "uniform_bounds": {
             "b_02": str(b_02),
             "b_03": str(b_03),
@@ -332,6 +364,63 @@ def verify_theorem3_tunneling():
             "worst": str(worst_bound),
         },
         "contraction_corollary_verified": True,
+    }
+
+
+def verify_n3_real_complex_split():
+    """Verify the n >= 3 real-vs-complex split witness (A_3, B_3) over Q(omega)."""
+    A3 = sp.Matrix([[2, 1, 1], [1, 2, 1], [1, 1, 2]])
+    B3 = sp.Matrix([[3, 1, 1], [1, 3, -1], [1, -1, 3]])
+    lpm_a3 = leading_principal_minors(A3)
+    lpm_b3 = leading_principal_minors(B3)
+    assert lpm_a3 == [2, 3, 4]
+    assert lpm_b3 == [3, 8, 16]
+    assert int((sp.eye(3) + A3).det()) == 20
+    assert int((sp.eye(3) + B3).det()) == 50
+
+    # Eisenstein primitive 6th root of unity omega = (1 + i*sqrt(3))/2
+    w = sp.Rational(1, 2) + sp.I * sp.sqrt(3) / 2
+    wb = sp.Rational(1, 2) - sp.I * sp.sqrt(3) / 2
+    assert sp.simplify(w * wb - 1) == 0
+    assert sp.simplify(w**2 - (w - 1)) == 0
+
+    U = sp.diag(1, w, wb)
+    v = sp.Matrix([1, wb, w])
+    diff_complex = sp.simplify(B3 - U * A3 * U.H - v * v.H)
+    assert diff_complex == sp.zeros(3, 3)
+
+    # Exact verification over all 8 real sign matrices S in {+-1}^3
+    lam = sp.Symbol("lam")
+    min_2x2_all_signs = []
+    for s0 in (1, -1):
+        for s1 in (1, -1):
+            for s2 in (1, -1):
+                S = sp.diag(s0, s1, s2)
+                D = B3 - S * A3 * S
+                # Every diagonal entry is 1; at least one off-diagonal entry is +-2
+                off_abs = [abs(int(D[0, 1])), abs(int(D[0, 2])), abs(int(D[1, 2]))]
+                assert max(off_abs) == 2
+                m2 = [int(D.extract(idx, idx).det()) for idx in ([0, 1], [0, 2], [1, 2])]
+                assert min(m2) == -3
+                min_2x2_all_signs.append(min(m2))
+    # At S = I_3, exact characteristic polynomial of B3 - A3 is (lam+1)*(lam-1)*(lam-3)
+    cp_diff = sp.factor((lam * sp.eye(3) - (B3 - A3)).det())
+    assert sp.expand(cp_diff - (lam + 1) * (lam - 1) * (lam - 3)) == 0
+
+    # Real positive contractions K_A3, K_B3
+    KA3 = sp.simplify(A3 * (sp.eye(3) + A3).inv())
+    KB3 = sp.simplify(B3 * (sp.eye(3) + B3).inv())
+    assert all(x > 0 for x in leading_principal_minors(KA3))
+    assert all(x > 0 for x in leading_principal_minors(sp.eye(3) - KB3))
+
+    return {
+        "a3_leading_minors": [int(x) for x in lpm_a3],
+        "b3_leading_minors": [int(x) for x in lpm_b3],
+        "a3_det_I_plus_A3": 20,
+        "b3_det_I_plus_B3": 50,
+        "complex_rank1_rescue_verified": True,
+        "real_sign_max_lambda_min": -1,
+        "real_sign_min_2x2_minor": -3,
     }
 
 
@@ -380,6 +469,7 @@ def verify_theorem4_kirchhoff():
 def main():
     out = {
         "theorem1_n2": verify_theorem1_n2(),
+        "theorem_n3_real_complex_split": verify_n3_real_complex_split(),
         "theorem2_fibers": verify_theorem2_fibers(),
         "theorem3_tunneling": verify_theorem3_tunneling(),
         "theorem4_kirchhoff": verify_theorem4_kirchhoff(),

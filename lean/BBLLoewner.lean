@@ -528,4 +528,96 @@ theorem kirchhoff_resolvent_identity_n3 (a01 a02 a12 w0 w1 w2 : Int) :
   rw [Int.sub_mul, Int.sub_mul, Int.mul_neg]
   omega
 
+/-! ## Section 6: n = 3 Real-vs-Complex Split (Eisenstein Z[omega]) & All-n>=4 Symbolic Fiber Rigidity -/
+
+/-- Exact Eisenstein integers Z[omega] with omega = (1 + i*sqrt(3))/2, omega^2 = omega - 1. -/
+structure EisenInt where
+  a : Int
+  b : Int
+  deriving DecidableEq, Repr
+
+namespace EisenInt
+
+def sub (x y : EisenInt) : EisenInt := ⟨x.a - y.a, x.b - y.b⟩
+def mul (x y : EisenInt) : EisenInt :=
+  ⟨x.a * y.a - x.b * y.b, x.a * y.b + x.b * y.a + x.b * y.b⟩
+def conj (x : EisenInt) : EisenInt := ⟨x.a + x.b, -x.b⟩
+
+instance : Sub EisenInt := ⟨sub⟩
+instance : Mul EisenInt := ⟨mul⟩
+
+def ofInt (n : Int) : EisenInt := ⟨n, 0⟩
+def omega : EisenInt := ⟨0, 1⟩
+def omegaBar : EisenInt := ⟨1, -1⟩
+
+end EisenInt
+
+def A3E : Fin 3 → Fin 3 → EisenInt
+  | 0, 0 => EisenInt.ofInt 2 | 0, 1 => EisenInt.ofInt 1 | 0, 2 => EisenInt.ofInt 1
+  | 1, 0 => EisenInt.ofInt 1 | 1, 1 => EisenInt.ofInt 2 | 1, 2 => EisenInt.ofInt 1
+  | 2, 0 => EisenInt.ofInt 1 | 2, 1 => EisenInt.ofInt 1 | 2, 2 => EisenInt.ofInt 2
+
+def B3E : Fin 3 → Fin 3 → EisenInt
+  | 0, 0 => EisenInt.ofInt 3 | 0, 1 => EisenInt.ofInt 1  | 0, 2 => EisenInt.ofInt 1
+  | 1, 0 => EisenInt.ofInt 1 | 1, 1 => EisenInt.ofInt 3  | 1, 2 => EisenInt.ofInt (-1)
+  | 2, 0 => EisenInt.ofInt 1 | 2, 1 => EisenInt.ofInt (-1) | 2, 2 => EisenInt.ofInt 3
+
+def uPlus : Fin 3 → EisenInt
+  | 0 => EisenInt.ofInt 1 | 1 => EisenInt.omega | 2 => EisenInt.omegaBar
+
+def vPlus : Fin 3 → EisenInt
+  | 0 => EisenInt.ofInt 1 | 1 => EisenInt.omegaBar | 2 => EisenInt.omega
+
+def signVal (b : Bool) : Int := if b then 1 else -1
+
+/-- Exact n = 3 real-vs-complex split certificate:
+    (1) Over Z[omega], U_+ is diagonal unitary and B_3 - U_+ A_3 U_+^* = v_+ v_+^* (rank 1 PSD),
+        so f_{A_3} << f_{B_3} in a single step.
+    (2) Over all 8 real sign matrices S in {+-1}^3, at least one off-diagonal entry of B_3 - S A_3 S
+        has square 4 (yielding a 2x2 principal minor 1 - 4 = -3 < 0 and lambda_min <= -1). -/
+theorem n3_real_vs_complex_split_certificate :
+    (∀ k : Fin 3, uPlus k * EisenInt.conj (uPlus k) = EisenInt.ofInt 1) ∧
+    (∀ i j : Fin 3, B3E i j - uPlus i * A3E i j * EisenInt.conj (uPlus j) =
+                    vPlus i * EisenInt.conj (vPlus j)) ∧
+    (∀ b0 b1 b2 : Bool,
+      let s0 := signVal b0
+      let s1 := signVal b1
+      let s2 := signVal b2
+      let d01 := 1 - s0 * s1
+      let d02 := 1 - s0 * s2
+      let d12 := -1 - s1 * s2
+      (1 - d01 * d01 = -3) ∨ (1 - d02 * d02 = -3) ∨ (1 - d12 * d12 = -3)) := by
+  decide
+
+private def det3ReScaled (d1 d2 d3 r12 r13 r23 s12 s13 s23 E : Int) : Int :=
+  -- Real part of det3 of scaled 3x3 Hermitian matrix with diag (d1,d2,d3) and
+  -- off-diags (r12 + s12*E*i, r13 + s13*E*i, r23 + s23*E*i):
+  d1 * d2 * d3 - d1 * (r23 * r23 + E * E) - d2 * (r13 * r13 + E * E) - d3 * (r12 * r12 + E * E)
+  + 2 * (r12 * r23 * r13 + r12 * s23 * s13 * (E * E) + r23 * s12 * s13 * (E * E) - r13 * s12 * s23 * (E * E))
+
+/-- Symbolic all-n >= 4 fiber rigidity certificate on {1,2,3}:
+    For EVERY E >= 1 (in particular E = 10*(n+11) >= 150 for every n >= 4), all 6 non-uniform
+    sign flips (s12, s13, s23) in {+-1}^3 of E*A_n[{1,2,3}] and E*B_n[{1,2,3}] produce exact
+    nonzero multiples of E^2: (-16, +20, -12)*E^2 for A_n and (-16, -4, -36)*E^2 for B_n. -/
+theorem all_n_ge_4_symbolic_fiber_rigidity (E : Int) (hE : E ≥ 1) :
+    let baseA := det3ReScaled (4*E - 4) (4*E - 1) (4*E - 9) (-2) (-6) (-3) 1 1 1 E
+    let baseB := det3ReScaled (4*E + 4) (4*E + 1) (4*E + 9) 2 6 3 1 1 (-1) E
+    (det3ReScaled (4*E - 4) (4*E - 1) (4*E - 9) (-2) (-6) (-3) 1 1 (-1) E - baseA = -16 * (E * E)) ∧
+    (det3ReScaled (4*E - 4) (4*E - 1) (4*E - 9) (-2) (-6) (-3) 1 (-1) 1 E - baseA = 20 * (E * E)) ∧
+    (det3ReScaled (4*E - 4) (4*E - 1) (4*E - 9) (-2) (-6) (-3) 1 (-1) (-1) E - baseA = -12 * (E * E)) ∧
+    (det3ReScaled (4*E + 4) (4*E + 1) (4*E + 9) 2 6 3 1 1 1 E - baseB = -16 * (E * E)) ∧
+    (det3ReScaled (4*E + 4) (4*E + 1) (4*E + 9) 2 6 3 1 (-1) (-1) E - baseB = -4 * (E * E)) ∧
+    (det3ReScaled (4*E + 4) (4*E + 1) (4*E + 9) 2 6 3 1 (-1) 1 E - baseB = -36 * (E * E)) ∧
+    (E * E ≥ 1) := by
+  dsimp only [det3ReScaled]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · omega
+  · have hpos : E * E ≥ 1 * 1 := Int.mul_le_mul hE hE (by omega) (by omega)
+    omega
+
 end BBLLoewner
