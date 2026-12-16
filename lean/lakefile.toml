@@ -1,0 +1,6 @@
+name = "bbl_loewner"
+defaultTargets = ["BBLLoewner"]
+
+[[lean_lib]]
+name = "BBLLoewner"
+moreLeanArgs = ["-DwarningAsError=true"]

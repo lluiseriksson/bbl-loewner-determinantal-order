@@ -1,0 +1,15 @@
+import BBLLoewner
+
+#print axioms BBLLoewner.n2_wronskian_discriminant_factorization
+#print axioms BBLLoewner.n2_delta12_discriminant_factorization
+#print axioms BBLLoewner.n2_lower_bound_implies_loewner_psd
+#print axioms BBLLoewner.c4_all_principal_minors_equal
+#print axioms BBLLoewner.c4_sylvester_positive_definite
+#print axioms BBLLoewner.bargmann_diag_unitary_invariant
+#print axioms BBLLoewner.c4_bargmann_invariants_distinct
+#print axioms BBLLoewner.a4_b4_sylvester_and_blocks
+#print axioms BBLLoewner.a4_b4_eight_sign_fiber_rigidity
+#print axioms BBLLoewner.uniform_spectral_obstruction_rational_core
+#print axioms BBLLoewner.bowtie_c5_all_principal_minors_equal
+#print axioms BBLLoewner.kirchhoff_resolvent_identity_n2
+#print axioms BBLLoewner.kirchhoff_resolvent_identity_n3
